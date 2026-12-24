@@ -29,6 +29,19 @@ cuentas, checkout ni pagos. Sirve como base de aprendizaje o portafolio.
 
 <sub>Capturas reales de la app local con los productos de ejemplo (plantilla TemplateMo "Zay").</sub>
 
+Más pantallas:
+
+<table>
+ <tr>
+  <td align="center" valign="top"><img src="docs/screenshots/producto.png" width="420" alt="Ficha de producto con precio, tallas y cantidad"><br><sub>Ficha de producto</sub></td>
+  <td align="center" valign="top"><img src="docs/screenshots/orden-precio.png" width="420" alt="Tienda ordenada por precio de menor a mayor"><br><sub>Tienda ordenada por precio</sub></td>
+ </tr>
+ <tr>
+  <td align="center" valign="top"><img src="docs/screenshots/carrito.png" width="420" alt="Carrito con dos productos, subtotales y total"><br><sub>Carrito de compras</sub></td>
+  <td align="center" valign="top"><img src="docs/screenshots/contacto.png" width="420" alt="Formulario de contacto con datos de ejemplo"><br><sub>Formulario de contacto</sub></td>
+ </tr>
+</table>
+
 ## ✨ Características
 
 | Característica | Detalle |
@@ -85,6 +98,7 @@ flowchart LR
 $root = __DIR__;              // raíz de TiendaFlex
 $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 if ($path !== '/' && is_file($root . $path)) { return false; } // archivos estáticos
+$_SERVER['SCRIPT_NAME'] = '/index.php'; // sin esto, /shop/product/1 y /shop/category/1 dan 404
 chdir($root . '/public');
 require $root . '/public/index.php';
 ```
