@@ -11,7 +11,8 @@
     <a href="#-características">Características</a> ·
     <a href="#️-arquitectura">Arquitectura</a> ·
     <a href="#-pruebas">Pruebas</a> ·
-    <a href="#-lo-que-todavía-no-existe">Limitaciones</a>
+    <a href="#-lo-que-todavía-no-existe">Limitaciones</a> ·
+    <a href="#-contribuir">Contribuir</a>
   </p>
 </div>
 
@@ -167,6 +168,10 @@ Runner propio, sin PHPUnit ni `composer install`. Hay **17 pruebas** (todas pasa
 - Envío de correo desde el formulario de contacto (solo escribe en `logs/contact.log`).
 - Textos e imágenes provienen de una plantilla de terceros (Zay/TemplateMo) y siguen en parte en inglés; la zona horaria por defecto es `America/Mexico_City`.
 - El servidor embebido de PHP con `-t public` no carga estilos sin el router descrito arriba.
+
+## 🤝 Contribuir
+
+¡Las contribuciones son bienvenidas! Para errores o ideas, abre un [issue](../../issues/new). Para cambios de código, haz un fork, crea una rama y envía un pull request explicando qué cambia y cómo lo probaste.
 
 ## 📄 Licencia
 
