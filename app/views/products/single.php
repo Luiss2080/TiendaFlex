@@ -293,33 +293,6 @@
 <!-- End Article -->
 
 <script>
-$(document).ready(function() {
-    // Manejo de tallas
-    $('.btn-size').click(function() {
-        var size = $(this).text();
-        $('.btn-size').removeClass('btn-secondary').addClass('btn-success');
-        $(this).removeClass('btn-success').addClass('btn-secondary');
-        $('#product-size').val(size);
-    });
-
-    // Manejo de cantidad
-    $('#btn-minus').click(function() {
-        var currentVal = parseInt($('#var-value').text());
-        if (currentVal > 1) {
-            currentVal--;
-            $('#var-value').text(currentVal);
-            $('#product-quanity').val(currentVal);
-        }
-    });
-
-    $('#btn-plus').click(function() {
-        var currentVal = parseInt($('#var-value').text());
-        currentVal++;
-        $('#var-value').text(currentVal);
-        $('#product-quanity').val(currentVal);
-    });
-});
-
 function addToCartFromForm(event) {
     event.preventDefault();
     
