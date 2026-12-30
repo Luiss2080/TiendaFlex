@@ -11,6 +11,37 @@ class Controller
         $this->view = new View();
         $this->request = App::getInstance()->getRequest();
         $this->response = App::getInstance()->getResponse();
+        $this->view->share('cartCount', (new CartService())->count());
+        $this->view->share('usuario', Auth::usuario());
+    }
+
+    /** Página pública con el diseño del sitio. */
+    protected function page($view, $data = [])
+    {
+        return $this->renderWithLayout($view, $data, 'layouts/sitio');
+    }
+
+    /** Verifica el CSRF de un formulario; si falla, vuelve atrás con un aviso. */
+    protected function csrfOrBack()
+    {
+        try {
+            $this->validateCsrf();
+        } catch (Exception $e) {
+            $volver = $_SERVER['HTTP_REFERER'] ?? View::url('/');
+            $this->flashRedirect($volver, 'error', 'Tu sesión caducó. Vuelve a intentarlo.');
+        }
+    }
+
+    protected function notFound()
+    {
+        http_response_code(404);
+        return $this->page('errors/404', ['title' => 'No encontramos esa página | TiendaFlex']);
+    }
+
+    protected function flashRedirect($url, $tipo, $mensaje)
+    {
+        Session::flash($tipo, $mensaje);
+        $this->redirect($url);
     }
 
     /**

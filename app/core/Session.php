@@ -7,7 +7,16 @@ class Session
     public static function start()
     {
         if (!self::$started) {
-            session_start();
+            if (session_status() !== PHP_SESSION_ACTIVE) {
+                $cfg = is_file($p = dirname(__DIR__, 2) . '/config/app.php') ? require $p : [];
+                if (PHP_SAPI !== 'cli' && !headers_sent()) {
+                    session_name($cfg['session']['name'] ?? 'tiendaflex_sesion');
+                    session_set_cookie_params(['lifetime' => 0, 'path' => '/', 'httponly' => true, 'samesite' => 'Lax']);
+                    session_start();
+                } elseif (!isset($_SESSION)) {
+                    $_SESSION = [];
+                }
+            }
             self::$started = true;
         }
     }
@@ -41,7 +50,10 @@ class Session
     public static function destroy()
     {
         self::start();
-        session_destroy();
+        $_SESSION = [];
+        if (session_status() === PHP_SESSION_ACTIVE) {
+            session_destroy();
+        }
         self::$started = false;
     }
 
@@ -101,7 +113,9 @@ class Session
     public static function regenerate()
     {
         self::start();
-        session_regenerate_id(true);
+        if (session_status() === PHP_SESSION_ACTIVE) {
+            session_regenerate_id(true);
+        }
     }
 
     // Métodos para autenticación
