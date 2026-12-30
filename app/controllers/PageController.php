@@ -7,6 +7,16 @@ class PageController extends Controller
         return $this->page('pages/nosotros', ['title' => 'Nosotros | TiendaFlex', 'zonas' => (new ShippingZone())->active()]);
     }
 
+    /** Páginas legales de ejemplo: privacidad, términos y cookies. */
+    public function legal($pagina)
+    {
+        $textos = require dirname(__DIR__) . '/config/legales.php';
+        if (!isset($textos[$pagina])) {
+            return $this->notFound();
+        }
+        return $this->page('pages/legal', ['title' => $textos[$pagina]['titulo'] . ' | TiendaFlex', 'doc' => $textos[$pagina]]);
+    }
+
     public function contact()
     {
         return $this->page('pages/contacto', ['title' => 'Contacto | TiendaFlex', 'errores' => Session::flash('errores') ?: [], 'viejo' => Session::flash('viejo') ?: []]);

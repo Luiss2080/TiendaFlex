@@ -21,6 +21,7 @@ return [
     ['post', '/seguimiento', 'TrackingController@search'],
     ['get', '/nosotros', 'PageController@about'],
     ['get', '/contacto', 'PageController@contact'],
+    ['get', '/legal/{pagina}', 'PageController@legal'],
     ['post', '/contacto', 'PageController@sendContact'],
 
     // API pública
