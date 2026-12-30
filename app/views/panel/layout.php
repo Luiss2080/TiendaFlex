@@ -23,7 +23,7 @@ include __DIR__ . '/../layouts/head.php';
   <div id="modales"></div>
   <div id="toasts" class="pointer-events-none fixed bottom-5 right-5 z-[150] flex flex-col items-end gap-2" aria-live="polite"></div>
   <script>window.TF = {url: <?= json_encode(View::url('/')) ?>, csrf: <?= json_encode(View::csrf()) ?>};
-  window.ICONOS = <?= json_encode(array_combine($n = ['eye','pencil','trash-2','x','plus','check-circle','circle-alert','search','chevron-right','alert-triangle','link','panel-left-close','panel-left','refresh-cw','receipt','credit-card','users','package','tags','badge-check','map-pin','star','inbox','key-round','shirt','footprints','watch','cooking-pot','headphones','tag','gift','user','layout-dashboard'], array_map(fn($i) => icono($i, 'size-5'), $n))) ?>;</script>
+  window.ICONOS = <?= json_encode(array_combine($n = array_keys(require dirname(__DIR__, 3) . '/resources/iconos.php'), array_map(fn($i) => icono($i, 'size-5'), $n))) ?>;</script>
   <script src="<?= View::asset('js/sitio.js') ?>?v=<?= @filemtime(dirname(__DIR__, 3) . '/public/js/sitio.js') ?>" defer></script>
   <script src="<?= View::asset('js/panel.js') ?>?v=<?= @filemtime(dirname(__DIR__, 3) . '/public/js/panel.js') ?>" defer></script>
 </body>
