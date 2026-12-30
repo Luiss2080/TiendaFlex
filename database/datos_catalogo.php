@@ -1,0 +1,60 @@
+<?php
+
+// Catálogo de ejemplo (ficticio). Precios en bolivianos. «forma» y «color» alimentan las ilustraciones SVG.
+return [
+    'categorias' => [
+        ['ropa', 'Ropa urbana', 'shirt', 'violeta', 'Poleras, camisas y abrigos para el calor y el surazo de Santa Cruz.'],
+        ['calzado', 'Calzado', 'footprints', 'naranja', 'Zapatillas, sandalias y botines hechos para caminar la ciudad.'],
+        ['accesorios', 'Accesorios', 'watch', 'turquesa', 'Relojes, mochilas, gafas y cueros para completar el look.'],
+        ['hogar', 'Hogar y cocina', 'cooking-pot', 'naranja', 'Termos, tazas, lámparas y todo para una casa cómoda.'],
+        ['tecnologia', 'Tecnología', 'headphones', 'violeta', 'Audio, carga y soportes para trabajar y disfrutar.'],
+    ],
+    'marcas' => [
+        ['tarope-wear', 'Tarope Wear', 'Ropa de algodón pensada para el clima cruceño.'],
+        ['urbano-sur', 'Urbano Sur', 'Abrigos y básicos de corte urbano.'],
+        ['camba-kicks', 'Camba Kicks', 'Calzado resistente con diseño local.'],
+        ['piri-home', 'Pirí Home', 'Objetos para el hogar con acabado artesanal.'],
+        ['equipetrol-lab', 'Equipetrol Lab', 'Accesorios y gafas de diseño.'],
+        ['mamore-gear', 'Mamoré Gear', 'Equipo de uso diario: termos, mochilas y más.'],
+        ['chaco-design', 'Chaco Design', 'Cuero y textiles del oriente boliviano.'],
+        ['lomas-tech', 'Lomas Tech', 'Audio y accesorios tecnológicos.'],
+    ],
+    // slug, nombre, categoría, marca, precio, oferta, stock, corto, insignia, destacado, forma, color
+    'productos' => [
+        ['polera-pima-tarope', 'Polera algodón pima Tarope', 'ropa', 'tarope-wear', 129, 99, 48, 'Fresca, suave y de corte recto para el calor del oriente.', 'Oferta', 1, 'polera', '#7C3AED'],
+        ['camisa-lino-tropical', 'Camisa de lino tropical', 'ropa', 'urbano-sur', 219, null, 22, 'Lino liviano de manga larga, ideal para la oficina y las tardes.', null, 0, 'camisa', '#14B8A6'],
+        ['chaqueta-cortaviento-sirari', 'Chaqueta cortaviento Sirari', 'ropa', 'urbano-sur', 349, 289, 15, 'Repele el surazo y la llovizna; se guarda en su propio bolsillo.', 'Oferta', 1, 'chaqueta', '#F97316'],
+        ['jean-recto-plaza', 'Jean recto Plaza 24', 'ropa', 'tarope-wear', 289, null, 30, 'Denim elástico con costuras reforzadas y lavado medio.', null, 0, 'jean', '#4C1D95'],
+        ['buzo-polar-madrugada', 'Buzo polar Madrugada', 'ropa', 'urbano-sur', 259, null, 18, 'Capucha, bolsillo canguro y polar suave para las madrugadas frías.', 'Nuevo', 0, 'buzo', '#0F766E'],
+        ['zapatilla-urbana-camba', 'Zapatilla urbana Camba', 'calzado', 'camba-kicks', 399, 349, 26, 'Suela de goma flexible y plantilla acolchada para todo el día.', 'Oferta', 1, 'zapatilla', '#F97316'],
+        ['sandalia-cuchillo', 'Sandalia Cuchillo', 'calzado', 'camba-kicks', 159, null, 40, 'Correas ajustables y planta anatómica, resistente al agua.', null, 0, 'sandalia', '#14B8A6'],
+        ['botin-cuero-chiquitano', 'Botín de cuero Chiquitano', 'calzado', 'chaco-design', 520, null, 9, 'Cuero curtido con costura reforzada, hecho para durar años.', 'Pocas unidades', 0, 'botin', '#7C2D12'],
+        ['zapatilla-running-nuflo', 'Zapatilla running Ñuflo', 'calzado', 'camba-kicks', 459, null, 20, 'Malla transpirable y amortiguación ligera para correr en la Cuchilla.', 'Nuevo', 1, 'zapatilla', '#7C3AED'],
+        ['chinelas-lomas', 'Chinelas Lomas', 'calzado', 'camba-kicks', 79, null, 60, 'Livianas, antideslizantes y cómodas para la casa y la piscina.', null, 0, 'sandalia', '#F59E0B'],
+        ['reloj-digital-cambita', 'Reloj digital Cambita', 'accesorios', 'equipetrol-lab', 249, null, 25, 'Sumergible, con cronómetro, alarma y luz nocturna.', null, 1, 'reloj', '#14B8A6'],
+        ['mochila-impermeable-pampa', 'Mochila impermeable Pampa', 'accesorios', 'mamore-gear', 275, 235, 17, 'Tela impermeable, bolsillo para laptop de 15" y espalda ventilada.', 'Oferta', 1, 'mochila', '#7C3AED'],
+        ['billetera-cuero-tarope', 'Billetera de cuero Tarope', 'accesorios', 'chaco-design', 119, null, 35, 'Cuero genuino con seis ranuras para tarjetas y monedero.', null, 0, 'billetera', '#9A3412'],
+        ['gafas-sol-equipetrol', 'Gafas de sol Equipetrol', 'accesorios', 'equipetrol-lab', 169, null, 28, 'Lentes polarizados con protección UV400 y marco liviano.', 'Nuevo', 0, 'gafas', '#0F766E'],
+        ['gorra-bordada-oriente', 'Gorra bordada Oriente', 'accesorios', 'tarope-wear', 89, null, 44, 'Algodón con visera curva y cierre ajustable.', null, 0, 'gorra', '#F97316'],
+        ['termo-acero-mamore', 'Termo de acero 1 L Mamoré', 'hogar', 'mamore-gear', 149, null, 38, 'Mantiene el tereré frío 12 horas y el café caliente 8.', null, 1, 'termo', '#14B8A6'],
+        ['set-tazas-ceramica', 'Set de 3 tazas de cerámica', 'hogar', 'piri-home', 99, null, 32, 'Esmalte brillante apto para microondas y lavavajillas.', null, 0, 'tazas', '#F97316'],
+        ['lampara-led-piri', 'Lámpara de mesa LED Pirí', 'hogar', 'piri-home', 189, 159, 21, 'Tres tonos de luz y brazo flexible, con carga USB.', 'Oferta', 1, 'lampara', '#7C3AED'],
+        ['sartenes-antiadherentes', 'Juego de sartenes antiadherentes', 'hogar', 'piri-home', 329, null, 12, 'Tres tamaños con mango frío; sirven en cocina a gas y eléctrica.', null, 0, 'sartenes', '#4C1D95'],
+        ['manta-polar-familiar', 'Manta polar familiar', 'hogar', 'piri-home', 219, null, 16, 'Medidas de cama doble, muy suave y de secado rápido.', null, 0, 'manta', '#F59E0B'],
+        ['audifonos-bluetooth-pulse', 'Audífonos Bluetooth Pulse', 'tecnologia', 'lomas-tech', 289, 249, 24, 'Cancelación de ruido y 30 horas de batería.', 'Oferta', 1, 'audifonos', '#7C3AED'],
+        ['parlante-portatil-tarope', 'Parlante portátil Tarope Sound', 'tecnologia', 'lomas-tech', 199, null, 19, 'Resistente al agua, 12 horas de música a todo volumen.', null, 0, 'parlante', '#14B8A6'],
+        ['cargador-rapido-30w', 'Cargador rápido 30 W', 'tecnologia', 'lomas-tech', 99, null, 70, 'Carga rápida USB-C con protección contra sobrecalentamiento.', null, 0, 'cargador', '#F97316'],
+        ['soporte-laptop-aluminio', 'Soporte de laptop de aluminio', 'tecnologia', 'mamore-gear', 139, null, 0, 'Plegable y ajustable en altura; ahora mismo agotado.', 'Agotado', 0, 'soporte', '#4C1D95'],
+    ],
+    // nombre, anillo, precio, minutos, descripción
+    'zonas' => [
+        ['Centro y primer anillo', 1, 10, 60, 'Plaza 24 de Septiembre, calle Libertad, Av. Irala y alrededores.'],
+        ['Segundo anillo', 2, 12, 75, 'Av. Cristo Redentor a Av. Santos Dumont, entre el 1.º y el 2.º anillo.'],
+        ['Equipetrol y Urbarí', 2, 15, 80, 'Av. San Martín, Av. Equipetrol y barrio Urbarí.'],
+        ['Tercer anillo interno', 3, 15, 90, 'Av. Beni, Av. Banzer hasta el 3.er anillo y Las Palmas.'],
+        ['Cuarto anillo', 4, 20, 105, 'Av. Alemania, Av. Paraguá y barrio Hamacas.'],
+        ['Norte (Av. Banzer)', 4, 22, 110, 'Banzer km 5 al km 9, Villa Bonita y Satélite Norte.'],
+        ['Villa 1.º de Mayo', 5, 25, 130, 'Villa 1.º de Mayo y Av. Virgen de Cotoca.'],
+        ['Plan 3000', 6, 28, 150, 'Plan Tres Mil, Av. Mutualista y zonas aledañas.'],
+    ],
+];
