@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="mochila impermeable pampa">
+<defs><radialGradient id="g" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ede3fc"/></radialGradient></defs>
+<rect width="800" height="800" fill="url(#g)"/>
+<g fill="none" stroke="#7C3AED" stroke-opacity=".16" stroke-width="3"><circle cx="400" cy="400" r="260"/><circle cx="400" cy="400" r="330"/><circle cx="400" cy="400" r="400"/></g>
+<ellipse cx="400" cy="708" rx="230" ry="22" fill="#1E1B2E" opacity=".12"/>
+<g><path d="M300 150c0-60 200-60 200 0" fill="none" stroke="#1E1B2E" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/><path d="M230 220c0-60 340-60 340 0v400c0 40-30 56-70 56H300c-40 0-70-16-70-56z" fill="#7C3AED" stroke="#1E1B2E" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><rect x="290" y="420" width="220" height="170" rx="26" fill="#a375f2" stroke="#1E1B2E" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><path d="M290 300h220" stroke="#1E1B2E" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" fill="none"/><rect x="370" y="440" width="60" height="22" rx="11" fill="#1E1B2E"/></g>
+</svg>

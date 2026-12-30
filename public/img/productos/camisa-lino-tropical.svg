@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="camisa lino tropical">
+<defs><radialGradient id="g" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#def5f3"/></radialGradient></defs>
+<rect width="800" height="800" fill="url(#g)"/>
+<g fill="none" stroke="#14B8A6" stroke-opacity=".16" stroke-width="3"><circle cx="400" cy="400" r="260"/><circle cx="400" cy="400" r="330"/><circle cx="400" cy="400" r="400"/></g>
+<ellipse cx="400" cy="708" rx="230" ry="22" fill="#1E1B2E" opacity=".12"/>
+<g><path d="M250 190l100-34 50 52 50-52 100 34 66 120-66 30-20-30v300H270V310l-20 30-66-30z" fill="#14B8A6" stroke="#1E1B2E" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><path d="M400 208v382M350 156l50 52-50 40-34-62zM450 156l-50 52 50 40 34-62z" fill="#66d1c5" stroke="#1E1B2E" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><circle cx="400" cy="290" r="7" fill="#1E1B2E"/><circle cx="400" cy="350" r="7" fill="#1E1B2E"/><circle cx="400" cy="410" r="7" fill="#1E1B2E"/><circle cx="400" cy="470" r="7" fill="#1E1B2E"/><circle cx="400" cy="530" r="7" fill="#1E1B2E"/></g>
+</svg>

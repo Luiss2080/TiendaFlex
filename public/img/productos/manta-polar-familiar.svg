@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="manta polar familiar">
+<defs><radialGradient id="g" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fef1dd"/></radialGradient></defs>
+<rect width="800" height="800" fill="url(#g)"/>
+<g fill="none" stroke="#F59E0B" stroke-opacity=".16" stroke-width="3"><circle cx="400" cy="400" r="260"/><circle cx="400" cy="400" r="330"/><circle cx="400" cy="400" r="400"/></g>
+<ellipse cx="400" cy="708" rx="230" ry="22" fill="#1E1B2E" opacity=".12"/>
+<g><path d="M140 220c140-40 380 40 520 0v380c-140 40-380-40-520 0z" fill="#F59E0B" stroke="#1E1B2E" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><path d="M140 230v380" stroke="#facf85" stroke-width="10" opacity=".7"/><path d="M244 236v380" stroke="#facf85" stroke-width="10" opacity=".7"/><path d="M348 230v380" stroke="#facf85" stroke-width="10" opacity=".7"/><path d="M452 236v380" stroke="#facf85" stroke-width="10" opacity=".7"/><path d="M556 230v380" stroke="#facf85" stroke-width="10" opacity=".7"/><path d="M140 320c140-40 380 40 520 0M140 450c140-40 380 40 520 0" fill="none" stroke="#b87708" stroke-width="8"/></g>
+</svg>

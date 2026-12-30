@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="gorra bordada oriente">
+<defs><radialGradient id="g" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#feebde"/></radialGradient></defs>
+<rect width="800" height="800" fill="url(#g)"/>
+<g fill="none" stroke="#F97316" stroke-opacity=".16" stroke-width="3"><circle cx="400" cy="400" r="260"/><circle cx="400" cy="400" r="330"/><circle cx="400" cy="400" r="400"/></g>
+<ellipse cx="400" cy="708" rx="230" ry="22" fill="#1E1B2E" opacity=".12"/>
+<g><path d="M170 480c0-190 100-290 230-290s230 100 230 290z" fill="#F97316" stroke="#1E1B2E" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><path d="M630 480c80 4 140 24 150 52-20 22-120 24-210 4z" fill="#ae510f" stroke="#1E1B2E" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><path d="M400 190v290M290 240c-30 60-40 140-30 240M510 240c30 60 40 140 30 240" stroke="#1E1B2E" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" fill="none"/><circle cx="400" cy="184" r="16" fill="#fcb98b" stroke="#1E1B2E" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/></g>
+</svg>

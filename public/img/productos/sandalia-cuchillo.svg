@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="sandalia cuchillo">
+<defs><radialGradient id="g" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#def5f3"/></radialGradient></defs>
+<rect width="800" height="800" fill="url(#g)"/>
+<g fill="none" stroke="#14B8A6" stroke-opacity=".16" stroke-width="3"><circle cx="400" cy="400" r="260"/><circle cx="400" cy="400" r="330"/><circle cx="400" cy="400" r="400"/></g>
+<ellipse cx="400" cy="708" rx="230" ry="22" fill="#1E1B2E" opacity=".12"/>
+<g><path d="M130 520c0-40 60-70 220-70 150 0 300 24 310 90 0 40-60 56-250 56-190 0-280-20-280-76z" fill="#8adcd3" stroke="#1E1B2E" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><path d="M270 468c10-90 50-130 90-130s70 40 60 110M400 450c20-80 60-110 110-96l30 30" fill="none" stroke="#14B8A6" stroke-width="40" stroke-linecap="round"/><path d="M270 468c10-90 50-130 90-130s70 40 60 110" fill="none" stroke="#1E1B2E" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" opacity=".35"/></g>
+</svg>
