@@ -75,3 +75,31 @@
 @utility zigzag-resorte {
   background: linear-gradient(135deg, var(--color-crema) 25%, transparent 25%) -10px 0/20px 20px, linear-gradient(225deg, var(--color-crema) 25%, transparent 25%) -10px 0/20px 20px;
 }
+
+/* Fondos creativos de sección: nunca un color plano. Se combinan con un color base (bg-*). */
+@utility fondo-puntos {
+  background-image: radial-gradient(circle at 12% 18%, rgb(124 58 237 / .14) 0 140px, transparent 141px),
+    radial-gradient(circle at 90% 82%, rgb(20 184 166 / .16) 0 170px, transparent 171px),
+    radial-gradient(rgb(46 16 101 / .13) 1.6px, transparent 1.7px);
+  background-size: auto, auto, 26px 26px;
+}
+@utility fondo-ondas {
+  background-image: radial-gradient(ellipse 60% 40% at 0% 100%, rgb(249 115 22 / .18), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 100% 0%, rgb(124 58 237 / .16), transparent 70%),
+    repeating-linear-gradient(135deg, rgb(46 16 101 / .045) 0 2px, transparent 2px 22px);
+}
+@utility fondo-cuadricula {
+  background-image: linear-gradient(rgb(255 255 255 / .06) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / .06) 1px, transparent 1px),
+    radial-gradient(circle at 80% 10%, rgb(45 212 191 / .22), transparent 45%), radial-gradient(circle at 10% 90%, rgb(249 115 22 / .2), transparent 40%);
+  background-size: 44px 44px, 44px 44px, auto, auto;
+}
+@utility fondo-diagonal {
+  background-image: repeating-linear-gradient(-45deg, rgb(255 255 255 / .16) 0 10px, transparent 10px 24px), radial-gradient(circle at 50% 0%, rgb(255 255 255 / .25), transparent 55%);
+}
+@utility fondo-cinta {
+  background-image: radial-gradient(circle at 15% 85%, rgb(255 255 255 / .55) 0 90px, transparent 91px), radial-gradient(circle at 88% 15%, rgb(13 148 136 / .18) 0 120px, transparent 121px),
+    repeating-linear-gradient(90deg, rgb(13 148 136 / .08) 0 3px, transparent 3px 28px);
+}
+@utility revelar-izq { opacity: 1; }
+.js .revelar-izq { opacity: 0; transform: translateX(-30px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
+.js .revelar-izq.visto { opacity: 1; transform: none; }

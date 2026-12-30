@@ -1,7 +1,8 @@
 <?php /* La idea propia del rubro: «Flex Hora», la ventana de entrega prometida por anillo y presupuesto. */ ?>
-<section id="flex-hora" class="relative overflow-hidden bg-ciruela-900 py-20 text-white fondo-anillos" data-flex>
+<section id="flex-hora" class="relative overflow-hidden bg-ciruela-900 py-20 text-white fondo-cuadricula" data-flex>
+  <?php $deco = "d"; include __DIR__ . "/../partials/deco.php"; ?>
   <div class="mx-auto max-w-7xl px-4">
-    <?php $claro = true; $etiqueta = 'Idea Flex Hora'; $titulo = 'Elige tu zona y te decimos'; $resalte = 'a qué hora llega'; $texto = 'Calculamos la ventana de entrega según la hora actual, el anillo donde vives y lo que quieres gastar.'; include __DIR__ . '/../partials/seccion_titulo.php'; ?>
+    <?php $icono_sec = "clock"; $claro = true; $etiqueta = 'Idea Flex Hora'; $titulo = 'Elige tu zona y te decimos'; $resalte = 'a qué hora llega'; $texto = 'Calculamos la ventana de entrega según la hora actual, el anillo donde vives y lo que quieres gastar.'; include __DIR__ . '/../partials/seccion_titulo.php'; ?>
     <div class="grid items-center gap-8 lg:grid-cols-[1fr_1.15fr]">
       <div class="revelar rounded-3xl bg-white/10 p-6 ring-1 ring-white/20 backdrop-blur">
         <label for="flex-zona" class="flex items-center gap-2 text-sm font-extrabold"><?= icono('map-pin', 'size-5 text-naranja-400') ?>¿En qué zona estás?</label>
