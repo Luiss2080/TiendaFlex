@@ -17,6 +17,15 @@
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !p.classList.contains('oculto')) { poner(false); b.focus(); } });
   }
 
+  const cu = $('[data-cuenta-menu]');
+  if (cu) {
+    const b = $('[data-cuenta-boton]', cu), p = $('[data-cuenta-panel]', cu);
+    const poner = (v) => { p.classList.toggle('oculto', !v); b.setAttribute('aria-expanded', v); };
+    b.addEventListener('click', () => poner(p.classList.contains('oculto')));
+    document.addEventListener('click', (e) => { if (!cu.contains(e.target)) poner(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') poner(false); });
+  }
+
   const contar = (el) => {
     const fin = +el.dataset.cuenta; if (quieto) { el.textContent = fin; return; }
     const ini = performance.now();

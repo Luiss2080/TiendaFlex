@@ -6,7 +6,7 @@ $ruta = substr($ruta, strlen(View::base())) ?: '/';
 <body class="min-h-screen bg-crema text-tinta antialiased" data-url="<?= e(View::url('/')) ?>">
   <?php include __DIR__ . '/../partials/flexi.php'; ?>
   <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-xl focus:bg-white focus:px-4 focus:py-2 focus:font-bold">Saltar al contenido</a>
-  <?php $catsNav = (new Category())->activeWithCount(); include __DIR__ . "/cabecera.php"; ?>
+  <?php $catsNav = (new Category())->activeWithCount(); $marcasNav = Database::getInstance()->select('SELECT name FROM brands WHERE active = 1 ORDER BY name LIMIT 6'); include __DIR__ . "/cabecera.php"; ?>
 
   <?php foreach (['success' => 'bg-emerald-600', 'error' => 'bg-rose-600', 'warning' => 'bg-amber-600'] as $tipo => $color): ?>
     <?php if (Session::hasFlash($tipo)): ?>
