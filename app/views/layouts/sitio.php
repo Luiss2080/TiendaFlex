@@ -6,7 +6,7 @@ $ruta = substr($ruta, strlen(View::base())) ?: '/';
 <body class="min-h-screen bg-crema text-tinta antialiased" data-url="<?= e(View::url('/')) ?>">
   <?php include __DIR__ . '/../partials/flexi.php'; ?>
   <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-xl focus:bg-white focus:px-4 focus:py-2 focus:font-bold">Saltar al contenido</a>
-  <?php include __DIR__ . '/cabecera.php'; ?>
+  <?php $catsNav = (new Category())->activeWithCount(); include __DIR__ . "/cabecera.php"; ?>
 
   <?php foreach (['success' => 'bg-emerald-600', 'error' => 'bg-rose-600', 'warning' => 'bg-amber-600'] as $tipo => $color): ?>
     <?php if (Session::hasFlash($tipo)): ?>
@@ -25,5 +25,6 @@ $ruta = substr($ruta, strlen(View::base())) ?: '/';
   <script>window.TF = {url: <?= json_encode(View::url('/')) ?>, csrf: <?= json_encode(View::csrf()) ?>, whatsapp: <?= json_encode(whatsapp_url('Hola TiendaFlex, quisiera ayuda con mi compra.')) ?>};</script>
   <script src="<?= View::asset('js/sitio.js') ?>?v=<?= @filemtime(dirname(__DIR__, 3) . '/public/js/sitio.js') ?>" defer></script>
   <script src="<?= View::asset('js/chat.js') ?>?v=<?= @filemtime(dirname(__DIR__, 3) . '/public/js/chat.js') ?>" defer></script>
+  <script src="<?= View::asset('js/extra.js') ?>?v=<?= @filemtime(dirname(__DIR__, 3) . '/public/js/extra.js') ?>" defer></script>
 </body>
 </html>

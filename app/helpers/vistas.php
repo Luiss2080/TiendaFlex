@@ -149,3 +149,15 @@ if (!function_exists('numero_pedido')) {
         return sprintf('TF-%s-%05d', $anio ?: date('Y'), $id);
     }
 }
+
+if (!function_exists('atencion_estado')) {
+    /** ¿Estamos atendiendo ahora? Lunes a sábado de 9:00 a 19:00 (hora de Bolivia). */
+    function atencion_estado($ahora = null)
+    {
+        $ahora = $ahora ?: new DateTimeImmutable('now');
+        $dia = (int)$ahora->format('N');
+        $h = (int)$ahora->format('G') + (int)$ahora->format('i') / 60;
+        $abierto = $dia !== 7 && $h >= 9 && $h < 19;
+        return ['abierto' => $abierto, 'texto' => $abierto ? 'Atendiendo ahora · cerramos a las 19:00' : ($dia === 6 && $h >= 19 || $dia === 7 ? 'Cerrado ahora · abrimos el lunes a las 9:00' : 'Cerrado ahora · abrimos a las 9:00')];
+    }
+}
