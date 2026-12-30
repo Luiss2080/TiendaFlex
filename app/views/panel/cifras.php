@@ -21,7 +21,7 @@ $trazo = ['violeta' => '#7C3AED', 'naranja' => '#F97316', 'turquesa' => '#14B8A6
             <svg viewBox="0 0 52 52" class="size-14 shrink-0 -rotate-90" role="img" aria-label="<?= (int)$c['pct'] ?> por ciento">
               <circle cx="26" cy="26" r="<?= $r ?>" fill="none" stroke="#E7E3F0" stroke-width="6"/>
               <circle cx="26" cy="26" r="<?= $r ?>" fill="none" stroke="<?= $trazo[$col] ?>" stroke-width="6" stroke-linecap="round" stroke-dasharray="<?= round($len * $c['pct'] / 100, 1) ?> <?= round($len, 1) ?>"/>
-              <text x="26" y="26" transform="rotate(90 26 26)" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="800" fill="#1E1B2E"><?= (int)$c['pct'] ?>%</text>
+              <text x="26" y="26" transform="rotate(90 26 26)" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="800" fill="#1E1B2E"><?= (int)$c['pct'] ?>%</text>
             </svg>
           <?php elseif (!empty($c['serie'])): $max = max(1, max($c['serie'])); $pts = []; foreach ($c['serie'] as $k => $n) { $pts[] = round($k * 100 / 6, 1) . ',' . round(30 - $n / $max * 26, 1); } ?>
             <svg viewBox="0 0 100 32" preserveAspectRatio="none" class="h-12 w-24 shrink-0" role="img" aria-label="Altas de los últimos 7 días">
