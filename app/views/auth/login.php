@@ -38,6 +38,7 @@
       </form>
       <p class="mt-5 text-center text-sm"><a href="<?= View::url('/') ?>" class="inline-flex items-center gap-1.5 font-bold text-violeta-700 hover:underline"><?= icono('arrow-left', 'size-4') ?>Volver a la tienda</a></p>
     </div>
+    <div class="mt-6 text-center text-white lg:hidden"><p class="mb-2 text-sm font-semibold">Síguenos <span class="text-xs font-normal text-white/70">(perfiles de ejemplo)</span></p><?php $redes_clase = 'size-11 bg-white/10 text-white hover:bg-naranja-500'; include __DIR__ . '/../partials/redes.php'; ?></div>
   </div>
   </section>
 </main>
