@@ -1,9 +1,9 @@
 {
     "name": "luiss2080/tiendaflex",
-    "description": "TiendaFlex: e-commerce catalog built with a custom PHP MVC framework",
+    "description": "TiendaFlex: tienda en línea de ejemplo con entrega flex por anillos en Santa Cruz (PHP MVC propio)",
     "version": "1.0.0",
     "require": {
-        "php": ">=7.4"
+        "php": ">=8.1"
     },
     "autoload": {
         "psr-4": {
