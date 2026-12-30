@@ -11,3 +11,7 @@ public/uploads/
 *.log
 .DS_Store
 Thumbs.db
+# Pruebas visuales
+e2e/capturas/
+test-results/
+.env.testing
