@@ -113,30 +113,26 @@ class Request
     private function parseUri()
     {
         $uri = $_SERVER['REQUEST_URI'] ?? '/';
-        
-        // Remover query string
+
+        // Quitar la cadena de consulta
         if (($pos = strpos($uri, '?')) !== false) {
             $uri = substr($uri, 0, $pos);
         }
-        
-        // Remover el directorio del proyecto si existe
-        $scriptName = $_SERVER['SCRIPT_NAME'] ?? '';
-        $basePath = dirname(dirname($scriptName)); // Remover /public/index.php
-        
-        if ($basePath !== '/' && strpos($uri, $basePath) === 0) {
-            $uri = substr($uri, strlen($basePath));
+
+        // Quitar el subdirectorio donde vive la aplicación (ruta de APP_URL)
+        $base = rtrim((string)parse_url($_ENV['APP_URL'] ?? '', PHP_URL_PATH), '/');
+        if ($base !== '' && strpos($uri, $base) === 0) {
+            $uri = substr($uri, strlen($base));
         }
-        
-        // Remover /public si está presente
+
+        // Quitar /public si se entra por la raíz del proyecto
         if (strpos($uri, '/public') === 0) {
             $uri = substr($uri, 7);
         }
-        
-        // Normalizar URI
-        $uri = trim($uri, '/');
+
+        $uri = trim(rawurldecode($uri), '/');
         return $uri === '' ? '/' : '/' . $uri;
     }
-
     private function parseHeaders()
     {
         $headers = [];

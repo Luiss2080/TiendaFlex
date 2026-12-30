@@ -8,17 +8,14 @@ class Database
 
     private function __construct()
     {
-        // Solo se guarda la configuración aquí. La conexión PDO real se
-        // abre de forma perezosa (ver connect()) la primera vez que algo
-        // ejecuta una consulta real. Muchas páginas del sitio (home, shop,
-        // ficha de producto) todavía funcionan con datos de ejemplo en
-        // memoria y no deberían fallar solo porque MySQL no esté disponible.
+        // Solo guarda la configuración; la conexión se abre al primer uso.
+        $c = require dirname(__DIR__, 2) . "/config/database.php";
         $this->config = [
-            'host' => $_ENV['DB_HOST'] ?? 'localhost',
-            'dbname' => $_ENV['DB_NAME'] ?? 'zay_shop',
-            'username' => $_ENV['DB_USER'] ?? 'root',
-            'password' => $_ENV['DB_PASS'] ?? '',
-            'charset' => $_ENV['DB_CHARSET'] ?? 'utf8mb4'
+            "host" => $c["host"] . ";port=" . $c["port"],
+            "dbname" => $c["database"],
+            "username" => $c["username"],
+            "password" => $c["password"],
+            "charset" => $c["charset"],
         ];
     }
 
@@ -84,7 +81,7 @@ class Database
         $sql = "INSERT INTO $table (" . implode(', ', $columns) . ") VALUES (" . implode(', ', $placeholders) . ")";
         
         $this->query($sql, $data);
-        return $this->connection->lastInsertId();
+        return $this->getConnection()->lastInsertId();
     }
 
     public function update($table, $data, $where, $whereParams = [])
@@ -104,6 +101,11 @@ class Database
         $sql = "DELETE FROM $table WHERE $where";
         $stmt = $this->query($sql, $params);
         return $stmt->rowCount();
+    }
+
+    public static function reset()
+    {
+        self::$instance = null;
     }
 
     public function beginTransaction()

@@ -29,7 +29,7 @@ class View
         return ob_get_clean();
     }
 
-    public function renderWithLayout($view, $data = [], $layout = 'layouts/main')
+    public function renderWithLayout($view, $data = [], $layout = 'layouts/sitio')
     {
         // Renderizar contenido de la vista
         $content = $this->render($view, $data);
@@ -64,19 +64,22 @@ class View
     // Helpers para vistas
     public static function escape($string)
     {
-        return htmlspecialchars($string, ENT_QUOTES, 'UTF-8');
+        return htmlspecialchars((string)$string, ENT_QUOTES, 'UTF-8');
+    }
+
+    public static function base()
+    {
+        return rtrim((string)parse_url($_ENV["APP_URL"] ?? "", PHP_URL_PATH), "/");
     }
 
     public static function asset($path)
     {
-        $baseUrl = $_ENV['APP_URL'] ?? 'http://localhost/PaginaWebFLEX';
-        return $baseUrl . '/public/' . ltrim($path, '/');
+        return self::base() . "/public/" . ltrim($path, "/");
     }
 
-    public static function url($path = '')
+    public static function url($path = "")
     {
-        $baseUrl = $_ENV['APP_URL'] ?? 'http://localhost/PaginaWebFLEX';
-        return $baseUrl . '/' . ltrim($path, '/');
+        return self::base() . "/" . ltrim($path, "/");
     }
 
     public static function route($name, $params = [])

@@ -24,7 +24,7 @@ class Controller
     /**
      * Renderizar vista con layout
      */
-    protected function renderWithLayout($view, $data = [], $layout = 'layouts/main')
+    protected function renderWithLayout($view, $data = [], $layout = 'layouts/sitio')
     {
         return $this->view->renderWithLayout($view, $data, $layout);
     }
