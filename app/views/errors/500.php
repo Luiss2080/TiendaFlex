@@ -1,0 +1,3 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Algo falló | TiendaFlex</title>
+<link rel="stylesheet" href="<?= View::asset('css/app.css') ?>"></head>
+<body class="grid min-h-screen place-items-center bg-crema p-6 text-center text-tinta"><div><p class="font-display text-6xl font-extrabold text-naranja-500">500</p><h1 class="mt-2 font-display text-2xl font-extrabold text-ciruela-900">El resorte se estiró de más</h1><p class="mt-2 text-slate-600">Tuvimos un problema. Inténtalo de nuevo en unos minutos.</p><a href="<?= View::url('/') ?>" class="mt-6 inline-block rounded-2xl bg-violeta-600 px-6 py-3 font-extrabold text-white">Volver al inicio</a></div></body></html>
