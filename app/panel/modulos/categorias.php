@@ -9,8 +9,8 @@ return [
     'tabs' => ['col' => 'c.active', 'opciones' => [['1', 'Activas', 'check-circle'], ['0', 'Ocultas', 'x']]],
     'cifras' => [
         ['label' => 'Categorías', 'sql' => 'SELECT COUNT(*) v FROM categories', 'icono' => 'tags', 'color' => 'naranja', 'nota' => 'en total'],
-        ['label' => 'Activas', 'sql' => 'SELECT COUNT(*) v FROM categories WHERE active = 1', 'icono' => 'check-circle', 'color' => 'violeta', 'nota' => 'visibles'],
-        ['label' => 'Destacadas', 'sql' => 'SELECT COUNT(*) v FROM categories WHERE featured = 1', 'icono' => 'star', 'color' => 'turquesa', 'nota' => 'en inicio'],
+        ['label' => 'Activas', 'anillo' => true, 'sql' => 'SELECT COUNT(*) v FROM categories WHERE active = 1', 'icono' => 'check-circle', 'color' => 'violeta', 'nota' => 'visibles'],
+        ['label' => 'Destacadas', 'anillo' => true, 'sql' => 'SELECT COUNT(*) v FROM categories WHERE featured = 1', 'icono' => 'star', 'color' => 'turquesa', 'nota' => 'en inicio'],
         ['label' => 'Productos', 'sql' => 'SELECT COUNT(*) v FROM products', 'icono' => 'package', 'color' => 'naranja', 'nota' => 'clasificados'],
     ],
     'columnas' => [

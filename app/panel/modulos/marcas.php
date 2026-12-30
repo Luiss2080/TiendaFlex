@@ -9,8 +9,8 @@ return [
     'tabs' => ['col' => 'b.active', 'opciones' => [['1', 'Activas', 'check-circle'], ['0', 'Inactivas', 'x']]],
     'cifras' => [
         ['label' => 'Marcas', 'sql' => 'SELECT COUNT(*) v FROM brands', 'icono' => 'badge-check', 'color' => 'turquesa', 'nota' => 'registradas'],
-        ['label' => 'Activas', 'sql' => 'SELECT COUNT(*) v FROM brands WHERE active = 1', 'icono' => 'check-circle', 'color' => 'violeta', 'nota' => 'visibles'],
-        ['label' => 'Con productos', 'sql' => 'SELECT COUNT(DISTINCT brand_id) v FROM products', 'icono' => 'package', 'color' => 'naranja', 'nota' => 'en catálogo'],
+        ['label' => 'Activas', 'anillo' => true, 'sql' => 'SELECT COUNT(*) v FROM brands WHERE active = 1', 'icono' => 'check-circle', 'color' => 'violeta', 'nota' => 'visibles'],
+        ['label' => 'Con productos', 'anillo' => true, 'sql' => 'SELECT COUNT(DISTINCT brand_id) v FROM products', 'icono' => 'package', 'color' => 'naranja', 'nota' => 'en catálogo'],
         ['label' => 'Productos', 'sql' => 'SELECT COUNT(*) v FROM products WHERE brand_id IS NOT NULL', 'icono' => 'boxes', 'color' => 'turquesa', 'nota' => 'con marca'],
     ],
     'columnas' => [

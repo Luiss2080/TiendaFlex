@@ -11,8 +11,8 @@ return [
     'filtros' => [['name' => 'metodo', 'label' => 'Método', 'col' => 'pa.method', 'opciones' => [['qr_simulado', 'QR simulado'], ['tarjeta_simulada', 'Tarjeta simulada'], ['contra_entrega', 'Contra entrega']]]],
     'cifras' => [
         ['label' => 'Cobros', 'sql' => 'SELECT COUNT(*) v FROM payments', 'icono' => 'credit-card', 'color' => 'turquesa', 'nota' => 'registrados'],
-        ['label' => 'Completados', 'sql' => "SELECT COALESCE(SUM(amount),0) v FROM payments WHERE status = 'completado'", 'icono' => 'badge-check', 'color' => 'violeta', 'formato' => 'dinero', 'nota' => 'simulado'],
-        ['label' => 'Pendientes', 'sql' => "SELECT COALESCE(SUM(amount),0) v FROM payments WHERE status = 'pendiente'", 'icono' => 'hourglass', 'color' => 'naranja', 'formato' => 'dinero', 'nota' => 'por cobrar'],
+        ['label' => 'Completados', 'anillo' => true, 'sql' => "SELECT COALESCE(SUM(amount),0) v FROM payments WHERE status = 'completado'", 'icono' => 'badge-check', 'color' => 'violeta', 'formato' => 'dinero', 'nota' => 'simulado'],
+        ['label' => 'Pendientes', 'anillo' => true, 'sql' => "SELECT COALESCE(SUM(amount),0) v FROM payments WHERE status = 'pendiente'", 'icono' => 'hourglass', 'color' => 'naranja', 'formato' => 'dinero', 'nota' => 'por cobrar'],
         ['label' => 'Reembolsados', 'sql' => "SELECT COALESCE(SUM(amount),0) v FROM payments WHERE status = 'reembolsado'", 'icono' => 'undo-2', 'color' => 'turquesa', 'formato' => 'dinero', 'nota' => 'devueltos'],
     ],
     'columnas' => [

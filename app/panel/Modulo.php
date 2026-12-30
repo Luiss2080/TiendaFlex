@@ -54,6 +54,13 @@ class Modulo
         return [implode(' AND ', $w), $p];
     }
 
+    /** Orden elegido en «Control de…»: lista blanca, nunca texto del usuario dentro del SQL. */
+    public function orden(array $q)
+    {
+        $mapa = ['recientes' => $this->c['alias'] . '.id DESC', 'antiguos' => $this->c['alias'] . '.id ASC'];
+        return $mapa[$q['orden'] ?? ''] ?? $this->c['orden'];
+    }
+
     public function listar(array $q)
     {
         list($w, $p) = $this->condiciones($q);
@@ -62,14 +69,14 @@ class Modulo
         $total = (int)$this->db->selectOne("SELECT COUNT(*) AS n FROM {$this->c['from']} WHERE $w", $p)['n'];
         $ultima = max(1, (int)ceil($total / $por));
         $pagina = min($pagina, $ultima);
-        $filas = $this->db->select("SELECT {$this->c['select']} FROM {$this->c['from']} WHERE $w ORDER BY {$this->c['orden']} LIMIT $por OFFSET " . (($pagina - 1) * $por), $p);
+        $filas = $this->db->select("SELECT {$this->c['select']} FROM {$this->c['from']} WHERE $w ORDER BY {$this->orden($q)} LIMIT $por OFFSET " . (($pagina - 1) * $por), $p);
         return compact('filas', 'total', 'por', 'pagina', 'ultima');
     }
 
     public function todas(array $q)
     {
         list($w, $p) = $this->condiciones($q);
-        return $this->db->select("SELECT {$this->c['select']} FROM {$this->c['from']} WHERE $w ORDER BY {$this->c['orden']} LIMIT 5000", $p);
+        return $this->db->select("SELECT {$this->c['select']} FROM {$this->c['from']} WHERE $w ORDER BY {$this->orden($q)} LIMIT 5000", $p);
     }
 
     /** Conteo por pestaña (respeta la búsqueda y los filtros, no la pestaña). */
@@ -93,12 +100,45 @@ class Modulo
         return (int)$this->db->selectOne("SELECT COUNT(*) AS n FROM {$this->c['from']} WHERE {$this->c['where']}")['n'];
     }
 
+    /** Altas por día de los últimos 7 días (para el minigráfico); vacío si la tabla no tiene fecha. */
+    public function serie()
+    {
+        $col = $this->c['fecha'] ?? ($this->c['alias'] . '.created_at');
+        try {
+            $filas = $this->db->select("SELECT DATE($col) AS d, COUNT(*) AS n FROM {$this->c['from']} WHERE {$this->c['where']} AND $col >= (CURDATE() - INTERVAL 6 DAY) GROUP BY DATE($col)");
+        } catch (Throwable $e) {
+            return [];
+        }
+        $por = array_column($filas, 'n', 'd');
+        $out = [];
+        for ($i = 6; $i >= 0; $i--) {
+            $out[] = (int)($por[date('Y-m-d', strtotime("-$i day"))] ?? 0);
+        }
+        return $out;
+    }
+
+    /** Cifras con porcentaje (anillo) respecto a la primera, o serie semanal (minigráfico), y pastilla de contexto. */
     public function cifras()
     {
         $out = [];
-        foreach ($this->c['cifras'] as $f) {
+        $serie = $this->serie();
+        $primero = 0;
+        foreach ($this->c['cifras'] as $i => $f) {
             $v = $this->db->selectOne($f['sql'] . '')['v'] ?? 0;
-            $out[] = $f + ['valor' => $v];
+            $c = $f + ['valor' => $v];
+            if ($i === 0) {
+                $primero = (float)$v;
+            }
+            if (!empty($f['anillo']) && $primero > 0) {
+                $c['pct'] = (int)min(100, round((float)$v / $primero * 100));
+                $c['pill'] = $c['pct'] . '% del total';
+            } elseif (array_sum($serie) > 0) {
+                $c['serie'] = $serie;
+                $c['pill'] = $i === 0 ? '+' . array_sum($serie) . ' en 7 días' : 'Últimos 7 días';
+            } else {
+                $c['pill'] = $f['nota'] ?? '';
+            }
+            $out[] = $c;
         }
         return $out;
     }
