@@ -20,6 +20,14 @@
   const bm = $('[data-menu-panel]'); if (bm) bm.addEventListener('click', () => menuMovil(true));
   velo.addEventListener('click', () => menuMovil(false));
 
+  // Plegar el menú (escritorio): solo iconos; se recuerda en el navegador.
+  const bpl = $('[data-plegar]');
+  const plegar = (v) => { document.body.dataset.p = v ? '1' : '0'; if (bpl) { bpl.setAttribute('aria-pressed', v); bpl.innerHTML = v ? I['panel-left'] : I['panel-left-close']; } };
+  plegar(localStorage.getItem('tf-plegado') === '1');
+  if (bpl) bpl.addEventListener('click', () => { const v = document.body.dataset.p !== '1'; plegar(v); localStorage.setItem('tf-plegado', v ? '1' : '0'); });
+  const cp = $('[data-copiar-enlace]');
+  if (cp) cp.addEventListener('click', async () => { try { await navigator.clipboard.writeText(location.href); window.TFtoast('Enlace copiado'); } catch (_) { window.TFtoast('No se pudo copiar', false); } });
+
   // ---------- Reloj ----------
   const hora = $('#reloj-hora'), fecha = $('#reloj-fecha');
   if (hora) {
@@ -137,6 +145,7 @@
     });
   }
 
+  if (cfg && new URLSearchParams(location.search).get("nuevo") === "1" && cfg.puede.crear) formulario(null);
   if (cfg) {
     document.addEventListener('click', async (e) => {
       const b = e.target.closest('[data-ver],[data-editar],[data-borrar],[data-nuevo]'); if (!b) return;

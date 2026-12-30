@@ -103,3 +103,11 @@
 @utility revelar-izq { opacity: 1; }
 .js .revelar-izq { opacity: 0; transform: translateX(-30px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
 .js .revelar-izq.visto { opacity: 1; transform: none; }
+
+/* Panel plegado (escritorio): solo iconos. */
+@media (min-width: 1024px) {
+  body[data-p="1"] #menu-lateral { width: 5rem; }
+  body[data-p="1"] #menu-lateral .txt { display: none; }
+  body[data-p="1"] #menu-lateral [data-grupo-lista] { display: none; }
+  body[data-p="1"] .panel-envoltura { padding-left: 5rem; }
+}
