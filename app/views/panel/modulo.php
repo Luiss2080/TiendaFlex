@@ -14,8 +14,8 @@ include __DIR__ . '/hero.php';
 
 <section class="mt-6 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200 print:hidden">
   <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
-    <div class="flex items-center gap-3"><span class="inline-flex size-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-turquesa-500 to-violeta-600 text-white shadow-md"><?= icono('sliders-horizontal', 'size-6') ?></span>
-      <div><h2 class="font-display text-base font-extrabold text-ciruela-900">Control de <?= e(mb_strtolower($m->etiqueta)) ?></h2><p class="text-sm text-slate-600">Busca, filtra y ordena; luego abre cada ficha para ver, editar o borrar.</p></div></div>
+    <div class="flex flex-1 items-center gap-3"><span class="inline-flex size-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-turquesa-500 to-violeta-600 text-white shadow-md"><?= icono('sliders-horizontal', 'size-6') ?></span>
+      <div class="flex-1 text-center"><h2 class="font-display text-base font-extrabold text-ciruela-900">Control de <?= e(mb_strtolower($m->etiqueta)) ?></h2><p class="text-sm text-slate-600">Busca, filtra y ordena; luego abre cada ficha para ver, editar o borrar.</p></div></div>
     <div class="flex gap-2"><button type="button" data-copiar-enlace class="<?= $boton ?> border-2 border-ciruela-900/15 bg-white hover:bg-violeta-50"><?= icono('link', 'size-4') ?>Copiar enlace</button>
       <a href="<?= $base ?>/csv<?= $qs() ?>" class="<?= $boton ?> border-2 border-ciruela-900/15 bg-white hover:bg-violeta-50"><?= icono('download', 'size-4') ?>Exportar</a></div>
   </div>
@@ -40,11 +40,11 @@ include __DIR__ . '/hero.php';
   <div class="flex flex-wrap items-center gap-2 border-b border-slate-100 p-4 print:hidden">
     <div class="flex flex-1 flex-wrap gap-2" role="tablist" aria-label="Estados">
       <?php foreach ($tabs as $t): $on = $tabActual === (string)$t[0]; ?>
-        <a role="tab" aria-selected="<?= $on ? 'true' : 'false' ?>" href="<?= $base . $qs(['tab' => $t[0], 'pagina' => '']) ?>" class="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-extrabold transition <?= $on ? 'bg-violeta-600 text-white shadow' : 'bg-slate-100 text-slate-700 hover:bg-violeta-100' ?>"><?= icono($t[2] ?? 'tag', 'size-4') . e($t[1]) ?><span class="rounded-full px-2 py-0.5 text-xs <?= $on ? 'bg-white/25' : 'bg-white text-slate-600' ?>"><?= (int)($conteos[(string)$t[0]] ?? 0) ?></span></a>
+        <a role="tab" aria-selected="<?= $on ? 'true' : 'false' ?>" href="<?= $base . $qs(['tab' => $t[0], 'pagina' => '']) ?>" class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-2 text-sm font-extrabold transition <?= $on ? 'bg-violeta-600 text-white shadow' : 'bg-slate-100 text-slate-700 hover:bg-violeta-100' ?>"><?= icono($t[2] ?? 'tag', 'size-4') . e($t[1]) ?><span class="rounded-full px-2 py-0.5 text-xs <?= $on ? 'bg-white/25' : 'bg-white text-slate-600' ?>"><?= (int)($conteos[(string)$t[0]] ?? 0) ?></span></a>
       <?php endforeach; ?>
       <?php if (!$tabs): ?><span class="inline-flex items-center gap-2 rounded-full bg-violeta-600 px-4 py-2 text-sm font-extrabold text-white shadow"><?= icono('list-checks', 'size-4') ?>Todos <span class="rounded-full bg-white/25 px-2 text-xs"><?= (int)$res['total'] ?></span></span><?php endif; ?>
     </div>
-    <div class="flex gap-2"><button type="button" onclick="window.print()" class="<?= $boton ?> border-2 border-ciruela-900/15 bg-white hover:bg-violeta-50"><?= icono('printer', 'size-4') ?>Imprimir</button><a href="<?= $base ?>/csv<?= $qs() ?>" class="<?= $boton ?> bg-ciruela-900 text-white hover:bg-violeta-600"><?= icono('download', 'size-4') ?>CSV</a></div>
+    <div class="flex gap-2 [&_a]:px-3 [&_button]:px-3"><button type="button" title="Imprimir" aria-label="Imprimir" onclick="window.print()" class="<?= $boton ?> border-2 border-ciruela-900/15 bg-white hover:bg-violeta-50"><?= icono('printer', 'size-4') ?><span class="hidden 2xl:inline">Imprimir</span></button><a href="<?= $base ?>/csv<?= $qs() ?>" class="<?= $boton ?> bg-ciruela-900 text-white hover:bg-violeta-600"><?= icono('download', 'size-4') ?>CSV</a></div>
   </div>
   <?php if (!$res['filas']): ?>
     <div class="p-12 text-center"><svg class="mx-auto size-28" aria-hidden="true"><use href="#flexi"/></svg>
@@ -54,13 +54,13 @@ include __DIR__ . '/hero.php';
     <div class="overflow-x-auto">
       <table class="w-full min-w-[760px] text-center text-sm">
         <thead class="bg-violeta-50 text-xs uppercase tracking-wider text-ciruela-900"><tr>
-          <?php foreach ($m->columnas as $c): ?><th scope="col" class="px-3 py-3.5"><span class="inline-flex items-center justify-center gap-1.5 whitespace-nowrap"><?= icono($c['icono'], 'size-4 text-violeta-600') . e($c['label']) ?></span></th><?php endforeach; ?>
-          <th scope="col" class="px-3 py-3.5 print:hidden"><span class="inline-flex items-center gap-1.5"><?= icono('more-horizontal', 'size-4 text-violeta-600') ?>Acciones</span></th></tr></thead>
+          <?php foreach ($m->columnas as $c): ?><th scope="col" class="px-2 py-3.5"><span class="inline-flex items-center justify-center gap-1.5 whitespace-nowrap"><?= icono($c['icono'], 'size-4 text-violeta-600') . e($c['label']) ?></span></th><?php endforeach; ?>
+          <th scope="col" class="px-2 py-3.5 print:hidden"><span class="inline-flex items-center gap-1.5"><?= icono('more-horizontal', 'size-4 text-violeta-600') ?>Acciones</span></th></tr></thead>
         <tbody class="divide-y divide-slate-100">
           <?php foreach ($res['filas'] as $f): ?>
             <tr class="transition hover:bg-violeta-50/50" data-fila="<?= (int)$f['id'] ?>">
-              <?php foreach ($m->columnas as $c): ?><td class="px-3 py-3 align-middle"><div class="flex justify-center"><?= Celda::render($c['tipo'], $f[$c['key']] ?? null, $f, $c) ?></div></td><?php endforeach; ?>
-              <td class="px-3 py-3 print:hidden"><div class="flex justify-center gap-1.5">
+              <?php foreach ($m->columnas as $c): ?><td class="px-2 py-3 align-middle"><div class="flex justify-center"><?= Celda::render($c['tipo'], $f[$c['key']] ?? null, $f, $c) ?></div></td><?php endforeach; ?>
+              <td class="px-2 py-3 print:hidden"><div class="flex justify-center gap-1.5">
                 <button type="button" data-ver="<?= (int)$f['id'] ?>" class="inline-flex size-9 items-center justify-center rounded-xl bg-turquesa-100 text-turquesa-700 transition hover:bg-turquesa-500 hover:text-white" aria-label="Ver detalle" title="Ver"><?= icono('eye', 'size-4') ?></button>
                 <?php if ($m->puede['editar']): ?><button type="button" data-editar="<?= (int)$f['id'] ?>" class="inline-flex size-9 items-center justify-center rounded-xl bg-violeta-100 text-violeta-700 transition hover:bg-violeta-600 hover:text-white" aria-label="Editar" title="Editar"><?= icono('pencil', 'size-4') ?></button><?php endif; ?>
                 <?php if ($m->puede['borrar']): ?><button type="button" data-borrar="<?= (int)$f['id'] ?>" data-nombre="<?= e(strip_tags((string)($f[$m->ver['titulo']] ?? 'este registro'))) ?>" class="inline-flex size-9 items-center justify-center rounded-xl bg-rose-100 text-rose-700 transition hover:bg-rose-600 hover:text-white" aria-label="Borrar" title="Borrar"><?= icono('trash-2', 'size-4') ?></button><?php endif; ?>

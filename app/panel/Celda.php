@@ -19,7 +19,7 @@ class Celda
                 return self::persona($valor, $fila[$col['sub'] ?? ''] ?? '');
             case 'producto':
                 $img = $fila['image'] ?? '';
-                return '<span class="inline-flex w-52 max-w-full items-center gap-2.5 text-left">' . ($img ? '<img src="' . e(View::asset($img)) . '" alt="" class="size-11 shrink-0 rounded-xl bg-violeta-50 object-cover">' : '')
+                return '<span class="inline-flex w-44 max-w-full items-center gap-2.5 text-left">' . ($img ? '<img src="' . e(View::asset($img)) . '" alt="" class="size-11 shrink-0 rounded-xl bg-violeta-50 object-cover">' : '')
                     . '<span class="leading-tight"><strong class="block text-ciruela-900">' . e($valor) . '</strong><span class="text-xs text-slate-500">' . e($fila['sku'] ?? '') . '</span></span></span>';
             case 'stock':
                 $n = (int)$valor;
@@ -61,7 +61,7 @@ class Celda
     {
         $cols = ['bg-violeta-600', 'bg-naranja-500', 'bg-turquesa-600'];
         $c = $cols[crc32((string)$nombre) % 3];
-        return '<span class="inline-flex w-52 max-w-full items-center gap-2.5 text-left"><span class="inline-flex size-10 shrink-0 items-center justify-center rounded-full ' . $c . ' text-xs font-extrabold text-white">'
+        return '<span class="inline-flex w-44 max-w-full items-center gap-2.5 text-left"><span class="inline-flex size-10 shrink-0 items-center justify-center rounded-full ' . $c . ' text-xs font-extrabold text-white">'
             . e(iniciales(str_replace(' (ejemplo)', '', $nombre))) . '</span><span class="leading-tight"><strong class="block text-ciruela-900">' . e($nombre) . '</strong>'
             . ($sub !== '' ? '<span class="text-xs text-slate-500">' . e($sub) . '</span>' : '') . '</span></span>';
     }
