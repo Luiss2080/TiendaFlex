@@ -33,12 +33,26 @@
     raiz.className = 'fixed inset-0 z-[110] flex items-end justify-center bg-ciruela-950/60 p-0 backdrop-blur-sm sm:items-center sm:p-6';
     raiz.innerHTML = `<div role="dialog" aria-modal="true" class="animate-entrar relative max-h-[94dvh] w-full ${ancho} overflow-hidden rounded-t-[2rem] bg-white shadow-2xl sm:rounded-[2rem]">${html}</div>`;
     const caja = raiz.firstElementChild;
-    const cerrar = () => { const i = pila.indexOf(api); if (i >= 0) pila.splice(i, 1); raiz.remove(); if (alCerrar) alCerrar(); };
+    const previo = document.activeElement;
+    const cerrar = () => {
+      const i = pila.indexOf(api); if (i >= 0) pila.splice(i, 1); raiz.remove();
+      if (!pila.length) document.body.style.overflow = '';
+      if (previo && previo.focus) previo.focus();
+      if (alCerrar) alCerrar();
+    };
     const api = { raiz, caja, cerrar };
     raiz.addEventListener('mousedown', (e) => { if (e.target === raiz && pila[pila.length - 1] === api) cerrar(); });
+    // Trampa de foco: Tab no sale del modal de encima.
+    raiz.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab') return;
+      const l = $$('button:not([disabled]),[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled])', caja); if (!l.length) return;
+      if (e.shiftKey && document.activeElement === l[0]) { e.preventDefault(); l[l.length - 1].focus(); }
+      else if (!e.shiftKey && document.activeElement === l[l.length - 1]) { e.preventDefault(); l[0].focus(); }
+    });
     $$('[data-cerrar]', raiz).forEach((b) => b.addEventListener('click', cerrar));
     $('#modales').appendChild(raiz); pila.push(api);
-    const foco = $('input,select,textarea,button', caja); if (foco) foco.focus();
+    document.body.style.overflow = 'hidden';
+    const foco = $('[data-foco]', caja) || $('input,select,textarea,button', caja); if (foco) foco.focus();
     return api;
   }
   document.addEventListener('keydown', (e) => {
@@ -51,10 +65,12 @@
   function confirmar({ titulo, texto, boton = 'Borrar' }) {
     return new Promise((ok) => {
       let resuelto = false;
-      const m = abrirModal(`<div class="p-8 text-center"><span class="mx-auto inline-flex size-16 items-center justify-center rounded-full bg-rose-100 text-rose-600">${I['alert-triangle'].replace('size-5', 'size-8')}</span>
-        <h2 class="mt-4 font-display text-xl font-extrabold text-ciruela-900">${esc(titulo)}</h2><p class="mt-2 text-slate-600">${esc(texto)}</p>
-        <div class="mt-6 flex justify-center gap-3"><button type="button" data-cerrar class="rounded-2xl border-2 border-ciruela-900/15 px-6 py-3 font-extrabold hover:bg-slate-50">Cancelar</button><button type="button" data-si class="rounded-2xl bg-rose-600 px-6 py-3 font-extrabold text-white hover:bg-rose-700">${esc(boton)}</button></div></div>`,
-      { ancho: 'max-w-md', alCerrar: () => { if (!resuelto) ok(false); } });
+      const fila = (k, v) => `<div class="rounded-2xl bg-white/15 px-3 py-2"><dt class="text-xs font-bold uppercase tracking-wider text-white/75">${k}</dt><dd class="font-display text-lg font-extrabold">${v}</dd></div>`;
+      const izq = `<aside class="flex flex-col items-center justify-center gap-4 bg-gradient-to-br from-rose-600 to-ciruela-900 p-8 text-center text-white sm:w-64 sm:shrink-0"><span class="inline-flex size-20 items-center justify-center rounded-3xl bg-white/20 ring-4 ring-white/30">${I['alert-triangle'].replace('size-5', 'size-10')}</span>
+        <div><p class="text-xs font-extrabold uppercase tracking-widest text-white/80">Confirmación crítica</p><h3 class="mt-1 font-display text-xl font-extrabold">¿Confirmar eliminación?</h3></div><dl class="grid w-full gap-2">${fila('Tipo de acción', 'Eliminación')}${fila('Reversible', 'No')}</dl></aside>`;
+      const der = `<div class="flex flex-1 flex-col justify-center p-8 text-center"><h2 class="font-display text-2xl font-extrabold text-ciruela-900">${esc(titulo)}</h2><p class="mt-2 text-slate-600">${esc(texto)}</p>
+        <div class="mt-6 flex flex-wrap justify-center gap-3"><button type="button" data-cerrar data-foco class="rounded-2xl border-2 border-ciruela-900/15 px-6 py-3 font-extrabold hover:bg-slate-50">Cancelar</button><button type="button" data-si class="inline-flex items-center gap-2 rounded-2xl bg-rose-600 px-6 py-3 font-extrabold text-white hover:bg-rose-700">${I['trash-2']}${esc(boton)}</button></div></div>`;
+      const m = abrirModal(`<div class="flex flex-col sm:flex-row">${izq}${der}</div>`, { ancho: 'max-w-2xl', alCerrar: () => { if (!resuelto) ok(false); } });
       $('[data-si]', m.caja).addEventListener('click', () => { resuelto = true; ok(true); m.cerrar(); });
     });
   }
@@ -79,7 +95,7 @@
       <div class="flex flex-wrap justify-center gap-1.5">${d.estados.join('')}</div>
       ${d.cifras.length ? `<dl class="grid w-full gap-2">${d.cifras.map((c) => `<div class="rounded-2xl bg-white/15 px-3 py-2"><dt class="text-xs font-bold uppercase tracking-wider text-white/75">${esc(c.etiqueta)}</dt><dd class="font-display text-xl font-extrabold [&_*]:!text-white">${c.html}</dd></div>`).join('')}</dl>` : ''}
     </aside>`;
-    const der = `<div class="flex min-w-0 flex-1 flex-col"><div class="flex items-center justify-between gap-3 border-b border-slate-100 px-6 py-4"><p class="flex-1 text-center text-xs font-extrabold uppercase tracking-widest text-slate-500">Detalle del registro</p>
+    const der = `<div class="flex min-w-0 flex-1 flex-col"><div class="flex items-center justify-between gap-3 border-b border-slate-100 px-6 py-4"><p class="flex-1 text-center text-xs font-extrabold uppercase tracking-widest text-slate-500">Sistema · TiendaFlex · Detalle</p>
       <button type="button" data-cerrar class="rounded-xl p-2 text-slate-500 hover:bg-slate-100" aria-label="Cerrar">${I.x}</button></div>
       <div class="flex-1 space-y-5 overflow-y-auto p-6"><dl class="grid gap-3 sm:grid-cols-2">${d.datos.map((x) => `<div class="rounded-2xl bg-slate-50 p-3.5 text-center transition hover:-translate-y-0.5 hover:bg-violeta-50"><dt class="flex items-center justify-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-slate-500">${esc(x.etiqueta)}</dt><dd class="mt-1 break-words text-sm font-bold text-ciruela-900">${x.html}</dd></div>`).join('')}</dl>
       ${d.secciones.map((s) => `<section class="text-center"><h3 class="mb-2 inline-flex items-center justify-center gap-2 font-display text-sm font-extrabold text-ciruela-900">${esc(s.titulo)}</h3>${s.html}</section>`).join('')}</div>
