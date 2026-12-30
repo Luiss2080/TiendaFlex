@@ -172,7 +172,7 @@ if (!function_exists('format_price')) {
      * Formatear precio
      */
     function format_price($price, $currency = '$') {
-        return $currency . number_format($price, 2);
+        return dinero_txt($price);
     }
 }
 
@@ -380,3 +380,4 @@ if (!function_exists('array_get')) {
         return $array;
     }
 }
+require_once __DIR__ . "/vistas.php";
