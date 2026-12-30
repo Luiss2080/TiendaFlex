@@ -31,3 +31,6 @@ await m.page.click('[data-menu-panel]'); await m.page.waitForTimeout(400); await
 console.log('desborde panel móvil:', await m.page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1));
 console.log('ERRORES:', [...errores, ...m.errores].join(' | ') || 'ninguno');
 await m.b.close();
+// Limpia lo que creó este recorrido (pedido, pago, reseña y mensaje de prueba).
+import { execFileSync } from 'node:child_process';
+console.log(execFileSync('php', ['bin/limpiar-pruebas.php'], { encoding: 'utf8' }).trim());
