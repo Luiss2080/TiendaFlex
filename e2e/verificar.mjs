@@ -1,4 +1,4 @@
-// Recorrido de extremo a extremo (escritorio y celular). Requiere el servidor en marcha: php -S 127.0.0.1:8431 router.php
+// Recorrido de extremo a extremo (escritorio y celular). Requiere el servidor en marcha: php -S 127.0.0.1:49800 router.php
 import { abrir, entrar, BASE } from './sesion.mjs';
 
 let fallos = 0;

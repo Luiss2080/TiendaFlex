@@ -1,7 +1,7 @@
 // Utilidades de prueba: lee las cuentas de acceso rápido del .env (sin imprimirlas) e inicia sesión.
 import { readFileSync } from 'node:fs';
 import { chromium } from 'playwright';
-export const BASE = process.env.TF_URL || 'http://127.0.0.1:8431';
+export const BASE = process.env.TF_URL || 'http://127.0.0.1:49800';
 export function env() {
   const o = {};
   for (const l of readFileSync(new URL('../.env', import.meta.url), 'utf8').split(/\r?\n/)) { const m = l.match(/^([A-Z_]+)=(.*)$/); if (m) o[m[1]] = m[2].replace(/^["']|["']$/g, ''); }
