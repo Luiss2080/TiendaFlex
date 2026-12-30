@@ -14,12 +14,10 @@ $at = atencion_estado();
   <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2">
     <p class="flex items-center gap-2"><span class="size-2.5 shrink-0 rounded-full <?= $at['abierto'] ? 'bg-emerald-400 animate-pulsar' : 'bg-slate-400' ?>" aria-hidden="true"></span><span><?= e($at['texto']) ?></span></p>
     <p class="hidden items-center gap-2 lg:flex"><?= icono('truck', 'size-4 text-naranja-400') ?>Pide antes de las 18:00 y recibe hoy en Santa Cruz</p>
-    <p class="flex items-center gap-3">
+    <div class="flex items-center gap-3">
       <a href="<?= e(whatsapp_url('Hola TiendaFlex')) ?>" target="_blank" rel="noopener" class="hidden items-center gap-1.5 whitespace-nowrap hover:text-white md:inline-flex"><?= icono('whatsapp', 'size-4 text-turquesa-400') ?>+591 70000001</a>
-      <?php foreach ([['facebook', 'Facebook', 'https://www.facebook.com/'], ['instagram', 'Instagram', 'https://www.instagram.com/'], ['tiktok', 'TikTok', 'https://www.tiktok.com/']] as $r): ?>
-        <a href="<?= $r[2] ?>" target="_blank" rel="noopener noreferrer" class="hidden hover:text-naranja-400 sm:inline-flex" aria-label="<?= $r[1] ?> (otra pestaña)"><?= icono($r[0], 'size-4') ?></a>
-      <?php endforeach; ?>
-    </p>
+      <?php $redes_clase = 'hidden sm:inline-flex size-7 rounded-lg hover:text-naranja-400'; include __DIR__ . '/../partials/redes.php'; ?>
+    </div>
   </div>
 </div>
 <header id="cabecera" data-s="0" class="group/h sticky top-0 z-50 border-b-4 border-naranja-500 bg-crema/90 backdrop-blur-md transition-shadow data-[s=1]:shadow-xl data-[s=1]:shadow-ciruela-900/15">

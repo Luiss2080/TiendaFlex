@@ -17,11 +17,7 @@ $fila = 'inline-flex items-center justify-center gap-2 transition hover:translat
       <?php $oscuro = true; include __DIR__ . '/../partials/logo.php'; ?>
       <p class="mt-4 max-w-xs text-sm leading-relaxed">La tienda que se dobla a tu medida: moda, calzado, hogar y tecnología con entrega flex por anillos en Santa Cruz de la Sierra.</p>
       <p class="mt-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-bold"><span class="size-2.5 rounded-full <?= $at['abierto'] ? 'bg-emerald-400 animate-pulsar' : 'bg-slate-400' ?>" aria-hidden="true"></span><?= e($at['texto']) ?></p>
-      <ul class="mt-5 flex flex-wrap justify-center gap-3 sm:justify-start" aria-label="Redes sociales">
-        <?php foreach ([['facebook', 'Facebook', 'https://www.facebook.com/'], ['instagram', 'Instagram', 'https://www.instagram.com/'], ['tiktok', 'TikTok', 'https://www.tiktok.com/'], ['youtube', 'YouTube', 'https://www.youtube.com/'], ['whatsapp', 'WhatsApp', whatsapp_url('Hola TiendaFlex')]] as $r): ?>
-          <li><a href="<?= e($r[2]) ?>" target="_blank" rel="noopener noreferrer" class="inline-flex size-11 items-center justify-center rounded-2xl bg-white/10 text-white transition hover:-translate-y-1 hover:rotate-6 hover:bg-naranja-500" aria-label="<?= e($r[1]) ?> (abre en otra pestaña)"><?= icono($r[0], 'size-5') ?></a></li>
-        <?php endforeach; ?>
-      </ul>
+      <div class="mt-5 sm:[&_ul]:justify-start"><?php $redes_clase = 'size-11 bg-white/10 text-white hover:bg-naranja-500'; include __DIR__ . '/../partials/redes.php'; ?></div>
     </div>
     <div><?= $titulo('Tienda', 'store') ?>
       <ul class="space-y-2.5 text-sm">
