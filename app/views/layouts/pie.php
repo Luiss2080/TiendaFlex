@@ -7,7 +7,8 @@ $fila = 'inline-flex items-center justify-center gap-2 transition hover:translat
   <div class="relative mx-auto max-w-7xl px-4 pt-20">
     <div class="relative grid items-center gap-6 overflow-hidden rounded-[2rem] bg-gradient-to-r from-violeta-700 to-ciruela-800 p-6 ring-1 ring-white/15 sm:p-8 lg:grid-cols-[auto_1fr_auto]">
       <svg class="mx-auto size-20 animate-flotar" aria-hidden="true"><use href="#flexi"/></svg>
-      <div class="text-center lg:text-left"><h2 class="font-display text-2xl font-extrabold text-white sm:text-3xl">Cuéntanos qué buscas. <span class="text-naranja-400">Lo armamos contigo.</span></h2><p class="mt-1 text-violeta-100">Responde una persona real, de lunes a sábado.</p></div>
+      <div class="text-center lg:text-left"><h2 class="font-display text-2xl font-extrabold text-white sm:text-3xl">Cuéntanos qué buscas. <span class="text-naranja-400">Lo armamos contigo.</span></h2><p class="mt-1 text-violeta-100">Completa la frase y seguimos por WhatsApp.</p>
+        <form data-wa-form data-wa="<?= e(whatsapp_url('')) ?>" class="mt-4 flex items-center gap-2 rounded-full border border-white/25 bg-ciruela-950/60 p-1.5"><label class="flex min-w-0 flex-1 items-center gap-2 pl-4 text-base font-semibold"><span class="shrink-0 font-extrabold text-naranja-400">Necesito</span><input type="text" maxlength="200" data-wa-texto placeholder="una polera talla M…" aria-label="Necesito… cuéntanos qué" class="h-11 w-full min-w-0 bg-transparent text-white outline-none placeholder:text-white/60"></label><button type="submit" class="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-[#25D366] text-ciruela-950 sm:w-auto sm:px-5" aria-label="Enviar por WhatsApp"><?= icono('whatsapp', 'size-5') ?><span class="ml-2 hidden font-extrabold sm:inline">Enviar</span></button></form></div>
       <a href="<?= e(whatsapp_url('Hola TiendaFlex, quiero hacer una consulta.')) ?>" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#25D366] px-7 py-4 font-extrabold text-ciruela-950 shadow-xl transition hover:-translate-y-0.5"><?= icono('whatsapp', 'size-6') ?>Escribir ahora</a>
     </div>
   </div>
@@ -42,7 +43,7 @@ $fila = 'inline-flex items-center justify-center gap-2 transition hover:translat
       <ul class="space-y-3 text-sm">
         <li class="flex justify-center gap-2.5 sm:justify-start"><?= icono('map-pin', 'size-5 shrink-0 text-turquesa-400') ?><a href="https://www.google.com/maps/search/?api=1&amp;query=<?= rawurlencode('Av. San Martín, Equipetrol, Santa Cruz de la Sierra') ?>" target="_blank" rel="noopener" class="hover:text-white">Av. San Martín 1230, Equipetrol, Santa Cruz de la Sierra <em class="not-italic text-violeta-100/60">(de ejemplo)</em></a></li>
         <li class="flex justify-center gap-2.5 sm:justify-start"><?= icono('phone', 'size-5 shrink-0 text-turquesa-400') ?><a href="tel:+59170000001" class="whitespace-nowrap hover:text-white">+591 70000001</a></li>
-        <li class="flex justify-center gap-2.5 sm:justify-start"><?= icono('mail', 'size-5 shrink-0 text-turquesa-400') ?><span class="break-all">hola@tiendaflex.example</span></li>
+        <li class="flex justify-center gap-2.5 sm:justify-start"><?= icono('mail', 'size-5 shrink-0 text-turquesa-400') ?><a href="mailto:hola@tiendaflex.example" class="break-all hover:text-white">hola@tiendaflex.example</a><button type="button" data-copiar="hola@tiendaflex.example" class="inline-flex size-7 shrink-0 items-center justify-center rounded-lg text-violeta-100/70 hover:bg-white/10 hover:text-white" aria-label="Copiar el correo" title="Copiar"><?= icono('copy', 'size-4') ?></button></li>
         <li class="flex justify-center gap-2.5 sm:justify-start"><?= icono('clock', 'size-5 shrink-0 text-turquesa-400') ?><span>Lunes a sábado, 9:00 a 19:00</span></li>
       </ul>
       <p class="mt-5 flex flex-wrap justify-center gap-2 sm:justify-start" aria-label="Medios de pago simulados">
@@ -53,7 +54,7 @@ $fila = 'inline-flex items-center justify-center gap-2 transition hover:translat
   <div class="relative border-t border-white/10">
     <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-5 text-xs text-violeta-100/80 sm:flex-row">
       <p>© <?= date('Y') ?> TiendaFlex. Tienda de ejemplo: productos, precios, personas y pagos son ficticios y simulados.</p>
-      <p class="inline-flex items-center gap-1.5"><?= icono('shield-check', 'size-4 text-turquesa-400') ?>Ninguna compra cobra dinero real</p>
+      <p class="flex flex-wrap items-center justify-center gap-4"><?php foreach ([['privacidad', 'Privacidad'], ['terminos', 'Términos'], ['cookies', 'Cookies']] as $l): ?><a href="<?= View::url('legal/' . $l[0]) ?>" class="py-1 font-semibold hover:text-naranja-400"><?= $l[1] ?></a><?php endforeach; ?><span class="inline-flex items-center gap-1.5"><?= icono('shield-check', 'size-4 text-turquesa-400') ?>Ninguna compra cobra dinero real</span></p>
     </div>
   </div>
   <button type="button" data-subir class="oculto fixed bottom-24 right-5 z-40 inline-flex size-12 items-center justify-center rounded-2xl bg-ciruela-900 text-white shadow-xl ring-2 ring-white/30 transition hover:-translate-y-1 hover:bg-naranja-500" aria-label="Volver arriba"><?= icono('arrow-up', 'size-6') ?></button>
