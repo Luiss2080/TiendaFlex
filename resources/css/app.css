@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@source "../../app/views";
+@source "../../app/helpers";
+@source "../../app/panel";
+@source "../../public/js";
+
+/* Identidad TiendaFlex: violeta ciruela, naranja y turquesa por igual, sobre crema.
+   Metáfora visual: la etiqueta colgante con cordel y el resorte «flex». */
+@theme {
+  --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-ciruela-950: #1a0b3b;
+  --color-ciruela-900: #2e1065;
+  --color-ciruela-800: #4c1d95;
+  --color-violeta-700: #6d28d9;
+  --color-violeta-600: #7c3aed;
+  --color-violeta-500: #8b5cf6;
+  --color-violeta-100: #ede9fe;
+  --color-violeta-50: #f5f3ff;
+  --color-naranja-600: #ea580c;
+  --color-naranja-500: #f97316;
+  --color-naranja-400: #fb923c;
+  --color-naranja-100: #ffedd5;
+  --color-turquesa-700: #0f766e;
+  --color-turquesa-600: #0d9488;
+  --color-turquesa-500: #14b8a6;
+  --color-turquesa-400: #2dd4bf;
+  --color-turquesa-100: #ccfbf1;
+  --color-crema: #fff8f0;
+  --color-tinta: #1e1b2e;
+
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-flotar: flotar 5s ease-in-out infinite;
+  --animate-resorte: resorte 2.6s ease-in-out infinite;
+  --animate-entrar: entrar .6s cubic-bezier(.2,.8,.2,1) both;
+  --animate-pulsar: pulsar 2.4s ease-in-out infinite;
+
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  @keyframes flotar { 50% { transform: translateY(-10px); } }
+  @keyframes resorte { 0%,100% { transform: scaleY(1); } 50% { transform: scaleY(.9) translateY(4px); } }
+  @keyframes entrar { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  @keyframes pulsar { 0%,100% { box-shadow: 0 0 0 0 rgb(249 115 22 / .5); } 50% { box-shadow: 0 0 0 12px rgb(249 115 22 / 0); } }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font-sans); color: var(--color-tinta); }
+  h1, h2, h3, h4 { font-family: var(--font-display); }
+  :focus-visible { outline: 3px solid var(--color-naranja-500); outline-offset: 2px; }
+  [x-cloak], .oculto { display: none !important; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  }
+}
+
+/* Aparición al desplazarse: sin JS todo se ve; con JS se anima. */
+@utility revelar { opacity: 1; }
+.js .revelar { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
+.js .revelar.visto { opacity: 1; transform: none; }
+
+/* Etiqueta colgante: agujero y cordel arriba de las tarjetas de producto. */
+@utility etiqueta-cordel {
+  position: relative;
+  &::before { content: ""; position: absolute; top: 10px; left: 50%; width: 14px; height: 14px; margin-left: -7px; border-radius: 9999px; background: var(--color-crema); box-shadow: inset 0 0 0 2px rgb(30 27 46 / .25); z-index: 2; }
+}
+/* Patrón de anillos (los anillos de Santa Cruz) para fondos. */
+@utility fondo-anillos {
+  position: relative;
+  isolation: isolate;
+  &::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: repeating-radial-gradient(circle at 85% 20%, transparent 0 46px, rgb(255 255 255 / .07) 46px 48px); }
+}
+@utility zigzag-resorte {
+  background: linear-gradient(135deg, var(--color-crema) 25%, transparent 25%) -10px 0/20px 20px, linear-gradient(225deg, var(--color-crema) 25%, transparent 25%) -10px 0/20px 20px;
+}
