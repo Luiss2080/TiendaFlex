@@ -22,7 +22,7 @@ return [
     'campos' => [
         ['name' => 'name', 'label' => 'Nombre', 'tipo' => 'text', 'req' => true, 'max' => 120],
         ['name' => 'description', 'label' => 'Descripción', 'tipo' => 'textarea'],
-        ['name' => 'active', 'label' => 'Activa', 'tipo' => 'checkbox'],
+        ['name' => 'active', 'label' => 'Activa', 'tipo' => 'checkbox', 'defecto' => true],
     ],
     'antes' => function ($d, $id) {
         if (!$id) {
@@ -34,4 +34,6 @@ return [
         'titulo' => 'name', 'subtitulo' => 'slug', 'cifras' => [['Productos', 'productos', 'numero']], 'estados' => [['active', 'bool']],
         'datos' => [['Descripción', 'description', 'texto', 'file-text'], ['Registrada', 'created_at', 'fechahora', 'calendar']],
     ],
+    'singular' => ['marca', 'f'],
+    'detalle' => fn($f, $db) => Detalle::productos($db, 'brand_id = :i', ['i' => $f['id']], 'Esta marca todavía no tiene productos.'),
 ];

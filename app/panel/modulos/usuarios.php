@@ -24,7 +24,7 @@ return [
         ['name' => 'email', 'label' => 'Correo', 'tipo' => 'text', 'req' => true, 'email' => true, 'max' => 180],
         ['name' => 'role', 'label' => 'Rol', 'tipo' => 'select', 'req' => true, 'opciones' => [['admin', 'Administrador'], ['ventas', 'Ventas'], ['almacen', 'Almacén']]],
         ['name' => 'password', 'label' => 'Contraseña (mín. 10 caracteres)', 'tipo' => 'password', 'max' => 100],
-        ['name' => 'active', 'label' => 'Cuenta activa', 'tipo' => 'checkbox'],
+        ['name' => 'active', 'label' => 'Cuenta activa', 'tipo' => 'checkbox', 'defecto' => true],
     ],
     'antes' => function ($d, $id, $crudo) {
         $clave = (string)($crudo['password'] ?? '');
@@ -46,4 +46,6 @@ return [
         'titulo' => 'name', 'subtitulo' => 'email', 'cifras' => [], 'estados' => [['role', 'estado:rol'], ['active', 'bool']],
         'datos' => [['Último ingreso', 'last_login_at', 'fechahora', 'clock'], ['Creada', 'created_at', 'fechahora', 'calendar']],
     ],
+    'singular' => ['usuario', 'm'],
+    'detalle' => fn($f, $db) => Detalle::usuario($f, $db),
 ];

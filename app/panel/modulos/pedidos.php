@@ -47,4 +47,5 @@ return [
         }
         return [['titulo' => 'Artículos del pedido', 'icono' => 'package', 'html' => $h . '</ul>']];
     },
+    'singular' => ['pedido', 'm'],
 ];

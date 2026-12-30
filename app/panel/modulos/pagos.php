@@ -31,4 +31,6 @@ return [
         'estados' => [['status', 'estado:pago'], ['method', 'estado:metodo']],
         'datos' => [['Pedido', 'order_number', 'codigo', 'receipt'], ['Teléfono', 'customer_phone', 'tel', 'phone'], ['Fecha', 'created_at', 'fechahora', 'calendar']],
     ],
+    'singular' => ['pago', 'm'],
+    'detalle' => fn($f, $db) => Detalle::pago($f, $db),
 ];

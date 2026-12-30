@@ -30,7 +30,7 @@ return [
         ['name' => 'phone', 'label' => 'Teléfono', 'tipo' => 'text', 'max' => 40],
         ['name' => 'ci', 'label' => 'CI (de ejemplo)', 'tipo' => 'text', 'max' => 30],
         ['name' => 'zone', 'label' => 'Zona', 'tipo' => 'select', 'opciones' => 'SELECT name AS id, name FROM shipping_zones ORDER BY ring, name'],
-        ['name' => 'active', 'label' => 'Cliente activo', 'tipo' => 'checkbox'],
+        ['name' => 'active', 'label' => 'Cliente activo', 'tipo' => 'checkbox', 'defecto' => true],
     ],
     'antes' => function ($d, $id) {
         if (!$id) {
@@ -44,4 +44,6 @@ return [
         'titulo' => 'name', 'subtitulo' => 'email', 'cifras' => [['Pedidos', 'pedidos', 'numero'], ['Gastado', 'gastado', 'dinero']], 'estados' => [['active', 'bool']],
         'datos' => [['Teléfono', 'phone', 'tel', 'phone'], ['CI (ejemplo)', 'ci', 'texto', 'id-card'], ['Zona', 'zone', 'texto', 'map-pin'], ['Cliente desde', 'created_at', 'fechahora', 'calendar']],
     ],
+    'singular' => ['cliente', 'm'],
+    'detalle' => fn($f, $db) => Detalle::pedidos($db, 'o.user_id = :i', ['i' => $f['id']], 'Este cliente todavía no ha comprado.'),
 ];

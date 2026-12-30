@@ -26,4 +26,5 @@ return [
         'titulo' => 'subject', 'subtitulo' => 'name', 'cifras' => [], 'estados' => [['status', 'estado:mensaje']],
         'datos' => [['Mensaje', 'message', 'texto', 'message-square'], ['Correo', 'email', 'texto', 'mail'], ['Teléfono', 'phone', 'tel', 'phone'], ['Recibido', 'created_at', 'fechahora', 'calendar']],
     ],
+    'singular' => ['mensaje', 'm'],
 ];

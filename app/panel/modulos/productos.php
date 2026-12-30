@@ -38,7 +38,7 @@ return [
         ['name' => 'short_description', 'label' => 'Descripción corta', 'tipo' => 'text', 'max' => 255],
         ['name' => 'description', 'label' => 'Descripción', 'tipo' => 'textarea'],
         ['name' => 'featured', 'label' => 'Destacado en inicio', 'tipo' => 'checkbox'],
-        ['name' => 'active', 'label' => 'Visible en la tienda', 'tipo' => 'checkbox'],
+        ['name' => 'active', 'label' => 'Visible en la tienda', 'tipo' => 'checkbox', 'defecto' => true],
     ],
     'antes' => function ($d, $id) {
         if (!empty($d['sale_price']) && $d['sale_price'] >= $d['price']) {
@@ -54,4 +54,5 @@ return [
         'titulo' => 'name', 'subtitulo' => 'categoria', 'imagen' => 'image', 'cifras' => [['Precio', 'precio_final', 'dinero'], ['Stock', 'stock', 'numero']], 'estados' => [['active', 'bool']],
         'datos' => [['SKU', 'sku', 'codigo', 'hash'], ['Marca', 'marca', 'texto', 'badge-check'], ['Precio normal', 'price', 'dinero', 'banknote'], ['Oferta', 'sale_price', 'dinero', 'percent'], ['Descripción corta', 'short_description', 'texto', 'file-text'], ['Creado', 'created_at', 'fechahora', 'calendar']],
     ],
+    'singular' => ['producto', 'm'],
 ];

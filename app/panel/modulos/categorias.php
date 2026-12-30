@@ -27,7 +27,7 @@ return [
         ['name' => 'sort_order', 'label' => 'Orden', 'tipo' => 'number', 'min' => 0],
         ['name' => 'description', 'label' => 'Descripción', 'tipo' => 'textarea'],
         ['name' => 'featured', 'label' => 'Destacada', 'tipo' => 'checkbox'],
-        ['name' => 'active', 'label' => 'Visible', 'tipo' => 'checkbox'],
+        ['name' => 'active', 'label' => 'Visible', 'tipo' => 'checkbox', 'defecto' => true],
     ],
     'antes' => function ($d, $id) {
         if (!$id) {
@@ -40,4 +40,6 @@ return [
         'titulo' => 'name', 'subtitulo' => 'slug', 'icono_dato' => 'icon', 'cifras' => [['Productos', 'productos', 'numero'], ['Orden', 'sort_order', 'numero']], 'estados' => [['active', 'bool']],
         'datos' => [['Descripción', 'description', 'texto', 'file-text'], ['Creada', 'created_at', 'fechahora', 'calendar']],
     ],
+    'singular' => ['categoría', 'f'],
+    'detalle' => fn($f, $db) => Detalle::productos($db, 'category_id = :i', ['i' => $f['id']], 'Esta categoría todavía no tiene productos.'),
 ];

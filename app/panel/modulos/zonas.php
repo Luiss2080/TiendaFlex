@@ -28,10 +28,12 @@ return [
         ['name' => 'price', 'label' => 'Costo de envío (Bs)', 'tipo' => 'number', 'req' => true, 'min' => 0],
         ['name' => 'eta_minutes', 'label' => 'Tiempo estimado (min)', 'tipo' => 'number', 'req' => true, 'min' => 15],
         ['name' => 'description', 'label' => 'Calles y barrios', 'tipo' => 'textarea', 'max' => 255],
-        ['name' => 'active', 'label' => 'Zona activa', 'tipo' => 'checkbox'],
+        ['name' => 'active', 'label' => 'Zona activa', 'tipo' => 'checkbox', 'defecto' => true],
     ],
     'ver' => [
         'titulo' => 'name', 'subtitulo' => 'description', 'cifras' => [['Envío', 'price', 'dinero'], ['Minutos', 'eta_minutes', 'numero']], 'estados' => [['active', 'bool']],
         'datos' => [['Anillo', 'ring', 'numero', 'navigation'], ['Pedidos en esta zona', 'pedidos', 'numero', 'receipt']],
     ],
+    'singular' => ['zona', 'f'],
+    'detalle' => fn($f, $db) => Detalle::pedidos($db, 'o.zone_id = :i', ['i' => $f['id']], 'Todavía no hay pedidos a esta zona.'),
 ];
