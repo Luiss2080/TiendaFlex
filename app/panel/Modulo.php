@@ -122,21 +122,23 @@ class Modulo
     {
         $out = [];
         $serie = $this->serie();
-        $primero = 0;
+        $primero = 0.0;
         foreach ($this->c['cifras'] as $i => $f) {
             $v = $this->db->selectOne($f['sql'] . '')['v'] ?? 0;
             $c = $f + ['valor' => $v];
             if ($i === 0) {
                 $primero = (float)$v;
             }
-            if (!empty($f['anillo']) && $primero > 0) {
-                $c['pct'] = (int)min(100, round((float)$v / $primero * 100));
+            // El anillo compara la parte con SU total: el declarado en 'de' o, si no hay, la primera cifra (misma unidad).
+            $total = isset($f['de']) ? (float)($this->db->selectOne($f['de'])['v'] ?? 0) : (empty($f['formato']) ? $primero : 0);
+            if (!empty($f['anillo']) && $total > 0) {
+                $c['pct'] = (int)round(min((float)$v, $total) / $total * 100);
                 $c['pill'] = $c['pct'] . '% del total';
-            } elseif (array_sum($serie) > 0) {
+            } elseif ($i === 0 && array_sum($serie) > 0) {
                 $c['serie'] = $serie;
-                $c['pill'] = $i === 0 ? '+' . array_sum($serie) . ' en 7 días' : 'Últimos 7 días';
+                $c['pill'] = '+' . array_sum($serie) . ' en 7 días';
             } else {
-                $c['pill'] = $f['nota'] ?? '';
+                $c['pill'] = '';
             }
             $out[] = $c;
         }
