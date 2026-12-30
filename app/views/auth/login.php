@@ -1,8 +1,23 @@
 <?php $roles = ['admin' => ['key-round', 'Administrador'], 'ventas' => ['receipt', 'Ventas'], 'almacen' => ['boxes', 'Almacén']]; ?>
-<main class="relative grid min-h-screen place-items-center overflow-hidden bg-gradient-to-br from-ciruela-950 via-ciruela-900 to-violeta-700 px-4 py-10 fondo-anillos">
+<main class="grid min-h-screen bg-ciruela-950 text-white lg:grid-cols-[1.1fr_1fr]">
+  <section class="relative isolate hidden flex-col items-center overflow-hidden bg-gradient-to-br from-ciruela-950 via-ciruela-900 to-violeta-700 px-12 pb-16 pt-6 text-center fondo-anillos lg:flex" aria-label="Lo que encuentras en el panel">
+    <div class="flex w-full items-center justify-between"><?php $oscuro = true; include __DIR__ . "/../partials/logo.php"; ?><a href="<?= View::url("/") ?>" class="inline-flex h-11 items-center gap-2 rounded-full border border-white/35 bg-ciruela-950/50 px-5 text-sm font-semibold backdrop-blur-sm transition hover:bg-naranja-500 hover:text-white"><?= icono("arrow-left", "size-4") ?>Ir a la tienda</a></div>
+    <div class="my-auto w-full max-w-2xl py-8">
+      <p class="animate-entrar text-sm font-semibold uppercase tracking-[0.2em] text-naranja-400">Tu espacio TiendaFlex</p>
+      <p class="mt-4 font-display text-6xl font-extrabold leading-[1.02] tracking-tight xl:text-7xl"><span class="block animate-entrar">Qué bueno</span><span class="block animate-entrar text-turquesa-400">verte.</span></p>
+      <ul class="mt-9 grid grid-cols-3 gap-3">
+        <?php foreach ([["receipt", "Pedidos", "Cada compra, de punta a punta.", "bg-violeta-600"], ["boxes", "Catálogo", "Stock, precios y marcas al día.", "bg-naranja-500"], ["users", "Clientes", "Quién compra y cuánto.", "bg-turquesa-600"]] as $v): ?>
+          <li class="group rounded-3xl border border-white/20 bg-ciruela-950/70 p-4 backdrop-blur-md transition duration-300 hover:-translate-y-1.5 hover:border-naranja-400"><span class="mx-auto flex size-12 items-center justify-center rounded-2xl <?= $v[3] ?> text-white transition group-hover:-rotate-6 group-hover:scale-110"><?= icono($v[0], "size-6") ?></span><span class="mt-3 block font-display text-lg font-bold"><?= $v[1] ?></span><span class="mt-1 block text-sm text-white/85"><?= $v[2] ?></span></li>
+        <?php endforeach; ?>
+      </ul>
+      <p class="mt-8 font-semibold">Síguenos <span class="text-xs font-normal text-white/60">(perfiles de ejemplo)</span></p>
+      <div class="mt-3"><?php $redes_clase = "size-12 bg-white/10 text-white hover:bg-naranja-500"; include __DIR__ . "/../partials/redes.php"; ?></div>
+    </div>
+  </section>
+  <section class="relative isolate flex items-center justify-center overflow-hidden bg-gradient-to-br from-violeta-700 via-ciruela-900 to-ciruela-950 px-4 py-10 fondo-anillos">
   <div class="w-full max-w-md animate-entrar">
-    <div class="mb-6 flex justify-center"><?php $oscuro = true; include __DIR__ . '/../partials/logo.php'; ?></div>
-    <div class="rounded-[2rem] bg-white p-7 shadow-2xl ring-4 ring-white/20 sm:p-9">
+    <div class="mb-6 flex justify-center lg:hidden"><?php $oscuro = true; include __DIR__ . "/../partials/logo.php"; ?></div>
+    <div class="rounded-[2rem] bg-white p-7 text-tinta shadow-2xl ring-4 ring-white/20 sm:p-9">
       <div class="text-center">
         <svg class="mx-auto size-20 animate-flotar" aria-hidden="true"><use href="#flexi"/></svg>
         <h1 class="font-display text-2xl font-extrabold text-ciruela-900">Panel del <span class="text-violeta-600">personal</span></h1>
@@ -24,4 +39,5 @@
       <p class="mt-5 text-center text-sm"><a href="<?= View::url('/') ?>" class="inline-flex items-center gap-1.5 font-bold text-violeta-700 hover:underline"><?= icono('arrow-left', 'size-4') ?>Volver a la tienda</a></p>
     </div>
   </div>
+  </section>
 </main>
