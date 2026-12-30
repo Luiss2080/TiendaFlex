@@ -7,7 +7,7 @@ $grupoNombre = 'Panel';
 foreach (($menu ?? []) as $g) { if (in_array($m->slug, array_column($g['items'], 'slug'), true)) { $grupoNombre = $g['nombre']; } }
 $ante = $grupoNombre . ' · ' . $m->etiqueta;
 $acciones = '<a href="' . $base . $qs() . '" class="' . $boton . ' border-2 border-ciruela-900/15 bg-white hover:bg-violeta-50">' . icono('refresh-cw', 'size-4') . 'Actualizar</a>'
-  . ($m->puede['crear'] ? '<button type="button" data-nuevo class="' . $boton . ' bg-violeta-600 text-white shadow-md shadow-violeta-600/30 hover:bg-naranja-500">' . icono('plus', 'size-4') . 'Nuevo registro</button>' : '');
+  . ($m->puede['crear'] ? '<button type="button" data-nuevo class="' . $boton . ' bg-violeta-600 text-white shadow-md shadow-violeta-600/30 hover:bg-naranja-500">' . icono('plus', 'size-4') . '' . ($m->singular[1] === 'f' ? 'Nueva ' : 'Nuevo ') . $m->singular[0] . '</button>' : '');
 include __DIR__ . '/hero.php';
 ?>
 <div class="mt-6"><?php include __DIR__ . '/cifras.php'; ?></div>
@@ -82,4 +82,4 @@ include __DIR__ . '/hero.php';
     </footer>
   <?php endif; ?>
 </section>
-<script type="application/json" id="modulo-cfg"><?= json_encode(['slug' => $m->slug, 'etiqueta' => $m->etiqueta, 'color' => $m->color, 'campos' => $camposJs, 'puede' => $m->puede], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
+<script type="application/json" id="modulo-cfg"><?= json_encode(['slug' => $m->slug, 'etiqueta' => $m->etiqueta, 'color' => $m->color, 'singular' => $m->singular, 'campos' => $camposJs, 'puede' => $m->puede], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>

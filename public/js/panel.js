@@ -74,7 +74,7 @@
     return new Promise((ok) => {
       let resuelto = false;
       const fila = (k, v) => `<div class="rounded-2xl bg-white/15 px-3 py-2"><dt class="text-xs font-bold uppercase tracking-wider text-white/75">${k}</dt><dd class="font-display text-lg font-extrabold">${v}</dd></div>`;
-      const izq = `<aside class="flex flex-col items-center justify-center gap-4 bg-gradient-to-br from-rose-600 to-ciruela-900 p-8 text-center text-white sm:w-64 sm:shrink-0"><span class="inline-flex size-20 items-center justify-center rounded-3xl bg-white/20 ring-4 ring-white/30">${I['alert-triangle'].replace('size-5', 'size-10')}</span>
+      const izq = `<aside class="animate-tapa flex flex-col items-center justify-center gap-4 bg-gradient-to-br from-rose-600 to-ciruela-900 p-8 text-center text-white sm:w-64 sm:shrink-0"><span class="inline-flex size-20 items-center justify-center rounded-3xl bg-white/20 ring-4 ring-white/30">${I['alert-triangle'].replace('size-5', 'size-10')}</span>
         <div><p class="text-xs font-extrabold uppercase tracking-widest text-white/80">Confirmación crítica</p><h3 class="mt-1 font-display text-xl font-extrabold">¿Confirmar eliminación?</h3></div><dl class="grid w-full gap-2">${fila('Tipo de acción', 'Eliminación')}${fila('Reversible', 'No')}</dl></aside>`;
       const der = `<div class="flex flex-1 flex-col justify-center p-8 text-center"><h2 class="font-display text-2xl font-extrabold text-ciruela-900">${esc(titulo)}</h2><p class="mt-2 text-slate-600">${esc(texto)}</p>
         <div class="mt-6 flex flex-wrap justify-center gap-3"><button type="button" data-cerrar data-foco class="rounded-2xl border-2 border-ciruela-900/15 px-6 py-3 font-extrabold hover:bg-slate-50">Cancelar</button><button type="button" data-si class="inline-flex items-center gap-2 rounded-2xl bg-rose-600 px-6 py-3 font-extrabold text-white hover:bg-rose-700">${I['trash-2']}${esc(boton)}</button></div></div>`;
@@ -89,31 +89,36 @@
   }
 
   const cfg = (() => { const n = $('#modulo-cfg'); return n ? JSON.parse(n.textContent) : null; })();
+  const T = (() => { const [n, g] = (cfg && cfg.singular) || ['registro', 'm']; const f = g === 'f'; return { n, f, nuevo: (f ? 'Nueva ' : 'Nuevo ') + n, editar: 'Editar ' + n, borrar: `¿Borrar ${f ? 'esta' : 'este'} ${n}?` }; })();
   const ruta = (s = '') => `panel/m/${cfg.slug}${s}`;
 
   // ---------- Ver ----------
-  async function ver(id) {
-    const { ok, datos: d } = await llamar(ruta('/' + id));
-    if (!ok) return window.TFtoast(d.mensaje || 'No se pudo cargar', false);
+  // Panel de color con foto o icono y los datos reales del registro (lo usan Ver y Editar).
+  function lateral(d) {
     const fondo = FONDOS[d.color] || FONDOS.violeta;
     const icono = I[d.icono] ? I[d.icono].replace('size-5', 'size-12') : I.eye.replace('size-5', 'size-12');
-    const izq = `<aside class="relative flex flex-col items-center justify-center gap-4 bg-gradient-to-br ${fondo} p-8 text-center text-white sm:w-72 sm:shrink-0">
+    return `<aside class="animate-tapa relative flex flex-col items-center justify-center gap-4 bg-gradient-to-br ${fondo} p-8 text-center text-white sm:w-72 sm:shrink-0">
       ${d.imagen ? `<img src="${esc(d.imagen)}" alt="" class="size-40 rounded-3xl bg-white object-cover shadow-xl ring-4 ring-white/30">` : `<span class="inline-flex size-24 items-center justify-center rounded-3xl bg-white/20 ring-4 ring-white/30">${icono}</span>`}
       <div><h2 class="font-display text-xl font-extrabold leading-tight">${esc(d.titulo)}</h2>${d.subtitulo ? `<p class="mt-1 text-sm text-white/80">${esc(d.subtitulo)}</p>` : ''}</div>
       <div class="flex flex-wrap justify-center gap-1.5">${d.estados.join('')}</div>
       ${d.cifras.length ? `<dl class="grid w-full gap-2">${d.cifras.map((c) => `<div class="rounded-2xl bg-white/15 px-3 py-2"><dt class="text-xs font-bold uppercase tracking-wider text-white/75">${esc(c.etiqueta)}</dt><dd class="font-display text-xl font-extrabold [&_*]:!text-white">${c.html}</dd></div>`).join('')}</dl>` : ''}
     </aside>`;
-    const der = `<div class="flex min-w-0 flex-1 flex-col"><div class="flex items-center justify-between gap-3 border-b border-slate-100 px-6 py-4"><p class="flex-1 text-center text-xs font-extrabold uppercase tracking-widest text-slate-500">Sistema · TiendaFlex · Detalle</p>
-      <button type="button" data-cerrar class="rounded-xl p-2 text-slate-500 hover:bg-slate-100" aria-label="Cerrar">${I.x}</button></div>
-      <div class="flex-1 space-y-5 overflow-y-auto p-6"><dl class="grid gap-3 sm:grid-cols-2">${d.datos.map((x) => `<div class="rounded-2xl bg-slate-50 p-3.5 text-center transition hover:-translate-y-0.5 hover:bg-violeta-50"><dt class="flex items-center justify-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-slate-500">${esc(x.etiqueta)}</dt><dd class="mt-1 break-words text-sm font-bold text-ciruela-900">${x.html}</dd></div>`).join('')}</dl>
+  }
+  const botonX = '<button type="button" data-cerrar class="absolute right-3 top-3 z-10 rounded-xl p-2 text-slate-500 transition hover:bg-slate-100" aria-label="Cerrar">' + I.x + '</button>';
+  async function ver(id) {
+    const { ok, datos: d } = await llamar(ruta('/' + id));
+    if (!ok) return window.TFtoast(d.mensaje || 'No se pudo cargar', false);
+    const izq = lateral(d);
+    const der = `<div class="relative flex min-w-0 flex-1 flex-col">${botonX}
+      <div class="flex-1 space-y-5 overflow-y-auto p-6 pt-12"><dl class="grid gap-3 sm:grid-cols-2">${d.datos.map((x) => `<div class="rounded-2xl bg-slate-50 p-3.5 text-center transition hover:-translate-y-0.5 hover:bg-violeta-50"><dt class="flex items-center justify-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-slate-500">${esc(x.etiqueta)}</dt><dd class="mt-1 break-words text-sm font-bold text-ciruela-900">${x.html}</dd></div>`).join('')}</dl>
       ${d.secciones.map((s) => `<section class="text-center"><h3 class="mb-2 inline-flex items-center justify-center gap-2 font-display text-sm font-extrabold text-ciruela-900">${esc(s.titulo)}</h3>${s.html}</section>`).join('')}</div>
-      <div class="flex justify-center gap-2 border-t border-slate-100 p-4">${d.puede.editar ? '<button type="button" data-ed class="inline-flex items-center gap-2 rounded-2xl bg-violeta-600 px-5 py-2.5 text-sm font-extrabold text-white hover:bg-naranja-500">' + I.pencil + 'Editar</button>' : ''}<button type="button" data-cerrar class="rounded-2xl border-2 border-ciruela-900/15 px-5 py-2.5 text-sm font-extrabold hover:bg-slate-50">Cerrar</button></div></div>`;
+      <div class="flex justify-center gap-2 border-t border-slate-100 p-4">${d.puede.editar ? '<button type="button" data-ed class="inline-flex items-center gap-2 rounded-2xl bg-violeta-600 px-5 py-2.5 text-sm font-extrabold text-white hover:bg-naranja-500">' + I.pencil + T.editar + '</button>' : ''}<button type="button" data-cerrar class="rounded-2xl border-2 border-ciruela-900/15 px-5 py-2.5 text-sm font-extrabold hover:bg-slate-50">Cerrar</button></div></div>`;
     const m = abrirModal(`<div class="flex max-h-[94dvh] flex-col overflow-y-auto sm:flex-row sm:overflow-hidden">${izq}${der}</div>`);
     const ed = $('[data-ed]', m.caja); if (ed) ed.addEventListener('click', () => { m.cerrar(); formulario(d); });
   }
 
   // ---------- Formulario (nuevo / editar) ----------
-  function campoHtml(c, v) {
+  function campoHtml(c, v, ancho) {
     const base = 'w-full rounded-xl border-2 border-slate-200 bg-white px-3.5 py-2.5 text-sm font-semibold outline-none focus:border-violeta-600';
     const id = 'c-' + c.name; v = v ?? '';
     let input;
@@ -121,17 +126,22 @@
     else if (c.tipo === 'textarea') input = `<textarea id="${id}" name="${c.name}" rows="3" class="${base}">${esc(v)}</textarea>`;
     else if (c.tipo === 'checkbox') return `<label class="flex items-center gap-3 rounded-xl bg-slate-50 px-4 py-3 text-sm font-bold sm:col-span-2"><input type="checkbox" name="${c.name}" ${Number(v) ? 'checked' : ''} class="size-5 accent-violeta-600">${esc(c.label)}</label>`;
     else input = `<input id="${id}" name="${c.name}" type="${c.tipo === 'number' ? 'number' : c.tipo === 'password' ? 'password' : 'text'}" ${c.tipo === 'number' ? 'step="any"' : ''} ${c.tipo === 'password' ? 'autocomplete="new-password"' : ''} value="${c.tipo === 'password' ? '' : esc(v)}" class="${base}">`;
-    const largo = c.tipo === 'textarea' || ['description', 'short_description'].includes(c.name) ? ' sm:col-span-2' : '';
+    const largo = ancho || c.tipo === 'textarea' || ['description', 'short_description'].includes(c.name) ? ' sm:col-span-2' : '';
     return `<div class="${largo}"><label for="${id}" class="mb-1 block text-xs font-extrabold uppercase tracking-wider text-slate-500">${esc(c.label)}${c.req ? ' <span class="text-rose-600">*</span>' : ''}</label>${input}<p data-err="${c.name}" class="mt-1 text-xs font-bold text-rose-600"></p></div>`;
   }
 
   function formulario(reg) {
     const editar = !!reg, fondo = FONDOS[cfg.color] || FONDOS.violeta, v = reg ? reg.valores : {};
-    const izq = `<aside class="flex flex-col items-center justify-center gap-4 bg-gradient-to-br ${fondo} p-8 text-center text-white sm:w-64 sm:shrink-0"><span class="inline-flex size-20 items-center justify-center rounded-3xl bg-white/20 ring-4 ring-white/30">${(editar ? I.pencil : I.plus).replace('size-5', 'size-10')}</span>
-      <h2 class="font-display text-xl font-extrabold">${editar ? "Editar registro" : "Nuevo registro"}</h2><p class="text-sm text-white/80">${editar ? esc(reg.titulo) : 'Completa los datos. Los campos con * son obligatorios.'}</p></aside>`;
-    const der = `<form data-form class="flex min-w-0 flex-1 flex-col" novalidate><div class="flex items-center justify-between border-b border-slate-100 px-6 py-4"><p class="text-xs font-extrabold uppercase tracking-widest text-slate-500">${editar ? 'Modificar datos' : 'Registrar datos'}</p><button type="button" data-cerrar class="rounded-xl p-2 text-slate-500 hover:bg-slate-100" aria-label="Cerrar">${I.x}</button></div>
-      <div class="grid flex-1 gap-4 overflow-y-auto p-6 sm:grid-cols-2">${cfg.campos.map((c) => campoHtml(c, v[c.name])).join('')}<p data-err="_general" class="text-sm font-bold text-rose-600 sm:col-span-2"></p></div>
-      <div class="flex justify-center gap-2 border-t border-slate-100 p-4"><button type="button" data-cerrar class="rounded-2xl border-2 border-ciruela-900/15 px-5 py-2.5 text-sm font-extrabold hover:bg-slate-50">Cancelar</button><button type="submit" class="inline-flex items-center gap-2 rounded-2xl bg-violeta-600 px-6 py-2.5 text-sm font-extrabold text-white hover:bg-naranja-500">${I['check-circle']}Guardar</button></div></form>`;
+    const izq = editar ? lateral(reg) : `<aside class="animate-tapa flex flex-col items-center justify-center gap-4 bg-gradient-to-br ${fondo} p-8 text-center text-white sm:w-72 sm:shrink-0"><span class="inline-flex size-24 items-center justify-center rounded-3xl bg-white/20 ring-4 ring-white/30">${I.plus.replace('size-5', 'size-12')}</span>
+      <h2 class="font-display text-xl font-extrabold">${T.nuevo}</h2><p class="text-sm text-white/80">Completa los datos. Los campos con * son obligatorios.</p></aside>`;
+    const ancho = (c, i) => { // un campo que quedaría solo en su fila ocupa todo el ancho
+      const solo = (x) => x.tipo === 'checkbox' || x.tipo === 'textarea' || ['description', 'short_description'].includes(x.name);
+      if (solo(c)) return false; let col = 0; for (let k = 0; k < i; k++) col = solo(cfg.campos[k]) ? 0 : (col + 1) % 2;
+      const sig = cfg.campos[i + 1]; return col === 0 && (!sig || solo(sig));
+    };
+    const der = `<form data-form class="relative flex min-w-0 flex-1 flex-col" novalidate>${botonX}
+      <div class="grid flex-1 content-start gap-4 overflow-y-auto p-6 pt-12 sm:grid-cols-2">${cfg.campos.map((c, i) => campoHtml(c, editar ? v[c.name] : (c.defecto ? 1 : ''), ancho(c, i))).join('')}<p data-err="_general" class="text-sm font-bold text-rose-600 sm:col-span-2"></p></div>
+      <div class="flex justify-center gap-2 border-t border-slate-100 p-4"><button type="button" data-cerrar class="rounded-2xl border-2 border-ciruela-900/15 px-5 py-2.5 text-sm font-extrabold hover:bg-slate-50">Cancelar</button><button type="submit" class="inline-flex items-center gap-2 rounded-2xl bg-violeta-600 px-6 py-2.5 text-sm font-extrabold text-white hover:bg-naranja-500">${I['check-circle']}${editar ? 'Guardar cambios' : 'Crear ' + T.n}</button></div></form>`;
     const m = abrirModal(`<div class="flex max-h-[94dvh] flex-col overflow-y-auto sm:flex-row sm:overflow-hidden">${izq}${der}</div>`);
     const f = $('[data-form]', m.caja);
     f.addEventListener('submit', async (e) => {
@@ -152,7 +162,7 @@
       if (b.hasAttribute('data-nuevo')) return formulario(null);
       if (b.dataset.ver) return ver(b.dataset.ver);
       if (b.dataset.editar) { const r = await llamar(ruta('/' + b.dataset.editar)); return r.ok ? formulario(r.datos) : window.TFtoast('No se pudo cargar', false); }
-      if (b.dataset.borrar && await confirmar({ titulo: '¿Borrar este registro?', texto: `Se borrará «${b.dataset.nombre}». Esta acción no se puede deshacer.` })) {
+      if (b.dataset.borrar && await confirmar({ titulo: T.borrar, texto: `Se borrará «${b.dataset.nombre}». Esta acción no se puede deshacer.` })) {
         const r = await llamar(ruta('/' + b.dataset.borrar + '/borrar'), 'POST', {});
         window.TFtoast(r.datos.mensaje || 'Listo', r.ok);
         if (r.ok) setTimeout(() => location.reload(), 500);
