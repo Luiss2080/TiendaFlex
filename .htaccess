@@ -1,10 +1,13 @@
 RewriteEngine On
 
-# Si se accede a la raíz, redirigir al index.php de public
+# Nunca servir archivos ocultos ni el código fuera de /public
+RewriteRule (^|/)\.(?!well-known) - [F,L]
+RewriteRule ^(app|config|database|bin|tests|resources|node_modules|vendor)(/|$) - [F,L]
+
+# Raíz y rutas de la aplicación: todo pasa por public/index.php
 RewriteCond %{REQUEST_URI} ^/$
 RewriteRule ^(.*)$ public/index.php [L]
 
-# Para todas las demás rutas, redirigir a public manteniendo la ruta
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteRule ^(.+)$ public/index.php [QSA,L]
