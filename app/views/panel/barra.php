@@ -1,8 +1,8 @@
 <?php $mod = $m ?? null; ?>
-<header class="sticky top-0 z-30 border-t-4 border-naranja-500 bg-white/90 shadow-sm backdrop-blur-md">
+<header class="whitespace-nowrap sticky top-0 z-30 border-t-4 border-naranja-500 bg-white/90 shadow-sm backdrop-blur-md">
   <div class="flex items-center gap-3 px-4 py-3 sm:px-6">
     <button type="button" data-menu-panel class="inline-flex size-11 items-center justify-center rounded-2xl bg-violeta-50 text-ciruela-900 lg:hidden" aria-label="Abrir menú"><?= icono('menu', 'size-6') ?></button>
-    <div class="hidden items-center gap-3 xl:flex">
+    <div class="hidden items-center gap-3 2xl:flex">
       <span class="inline-flex size-11 items-center justify-center rounded-2xl bg-gradient-to-br from-violeta-600 to-ciruela-800 text-white shadow-md"><?= icono($mod ? $mod->icono : 'layout-dashboard', 'size-6') ?></span>
       <p class="leading-tight"><span class="flex items-center gap-2 font-display text-base font-extrabold text-ciruela-900">Panel de control<span class="rounded-full bg-turquesa-100 px-2.5 py-0.5 text-[0.65rem] font-extrabold uppercase tracking-wider text-turquesa-700"><?= e($mod ? $mod->etiqueta : 'Resumen') ?></span></span><span class="text-xs text-slate-500">Centro de control de la tienda</span></p>
     </div>
