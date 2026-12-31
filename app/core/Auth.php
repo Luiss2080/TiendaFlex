@@ -48,6 +48,12 @@ class Auth
         return self::usuario('role');
     }
 
+    /** ¿El registro es la cuenta con la que se inició sesión? Evita quedarse sin acceso al borrarla. */
+    public static function esPropia($modulo, $id)
+    {
+        return $modulo === 'usuarios' && (int)$id > 0 && (int)Session::getUserId() === (int)$id;
+    }
+
     public static function puede($modulo, $rol = null)
     {
         $rol = $rol ?: self::rol();

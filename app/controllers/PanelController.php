@@ -108,6 +108,9 @@ class PanelController extends Controller
         if (!$m->puede['borrar']) {
             return $this->json(['ok' => false, 'mensaje' => 'Este módulo no permite borrar.'], 403);
         }
+        if (Auth::esPropia($slug, $id)) {
+            return $this->json(['ok' => false, 'mensaje' => 'No puedes borrar tu propia cuenta.'], 422);
+        }
         $err = $m->borrar($id);
         return $this->json(['ok' => $err === null, 'mensaje' => $err ?: 'Registro borrado.'], $err ? 422 : 200);
     }
