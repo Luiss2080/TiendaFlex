@@ -29,7 +29,7 @@ return [
     'puede' => ['crear' => false],
     'ver' => [
         'titulo' => 'author', 'subtitulo' => 'producto', 'imagen' => 'image', 'cifras' => [['Nota', 'rating', 'estrellas']], 'estados' => [['approved', 'estado:resena']],
-        'datos' => [['Comentario', 'comment', 'texto', 'message-square'], ['Fecha', 'created_at', 'fechahora', 'calendar']],
+        'datos' => [['Fecha', 'created_at', 'fechahora', 'calendar']],
     ],
     'singular' => ['reseña', 'f'],
     'detalle' => fn($f, $db) => Detalle::resena($f, $db),
