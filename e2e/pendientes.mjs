@@ -7,19 +7,19 @@ await page.goto(BASE + '/producto/zapatilla-urbana-camba', { waitUntil: 'network
 await page.locator('[data-agregar]').first().click(); await page.waitForTimeout(500);
 await page.goto(BASE + '/carrito', { waitUntil: 'networkidle' }); await cap('carrito');
 await page.goto(BASE + '/checkout', { waitUntil: 'networkidle' });
-await page.fill('[name=name]', 'Cliente de Prueba'); await page.fill('[name=phone]', '+591 70000555');
-await page.fill('[name=email]', 'prueba@tiendaflex.example'); await page.fill('[name=address]', 'Calle de ejemplo 123, Equipetrol');
+await page.fill('[name=name]', 'Prueba e2e'); await page.fill('[name=phone]', '+591 70000555');
+await page.fill('[name=email]', 'e2e-prueba@tiendaflex.example'); await page.fill('[name=address]', 'Calle de ejemplo 123, Equipetrol');
 const z = page.locator('[name=zone_id]'); if (await z.count()) await z.selectOption({ index: 1 });
 await cap('checkout');
 await page.click('form[action$=checkout] button'); await page.waitForLoadState('networkidle'); console.log('tras checkout:', page.url());
 await cap('pedido-listo');
 for (const [n, u] of [['nosotros', '/nosotros'], ['contacto', '/contacto'], ['seguimiento', '/seguimiento'], ['privacidad', '/legal/privacidad']]) { await page.goto(BASE + u, { waitUntil: 'networkidle' }); await cap(n); }
-await page.goto(BASE + '/contacto'); await page.fill('[name=name]', 'Cliente de Prueba'); await page.fill('[name=email]', 'prueba@tiendaflex.example');
-await page.fill('[name=subject]', 'Consulta de ejemplo'); await page.fill('[name=message]', 'Mensaje de prueba para verificar el formulario.');
+await page.goto(BASE + '/contacto'); await page.fill('[name=name]', 'Prueba e2e'); await page.fill('[name=email]', 'e2e-prueba@tiendaflex.example');
+await page.fill('[name=subject]', 'Consulta de ejemplo'); await page.fill('[name=message]', '[e2e] Mensaje de prueba para verificar el formulario.');
 await page.click('form button[type=submit]'); await page.waitForLoadState('networkidle'); await cap('contacto-enviado', false);
 await page.goto(BASE + '/producto/zapatilla-urbana-camba', { waitUntil: 'networkidle' });
 const rf = page.locator('form[action*=resena]'); console.log('form reseña:', await rf.count());
-if (await rf.count()) { await rf.locator('[name=author]').fill('Cliente de Prueba'); await rf.locator('[name=comment]').fill('Reseña de prueba, muy buen producto.'); const r = rf.locator('[name=rating]'); await r.selectOption('5'); await rf.locator('button').click(); await page.waitForLoadState('networkidle'); await cap('resena-enviada', false); }
+if (await rf.count()) { await rf.locator('[name=author]').fill('Prueba e2e'); await rf.locator('[name=comment]').fill('[e2e] Reseña de prueba.'); const r = rf.locator('[name=rating]'); await r.selectOption('5'); await rf.locator('button').click(); await page.waitForLoadState('networkidle'); await cap('resena-enviada', false); }
 await page.goto(BASE + '/'); await page.hover('[data-mega-boton]'); await page.waitForTimeout(400); await page.screenshot({ path: `${dir}/q-mega.png` });
 await b.close();
 // móvil: menú desplegado y panel
