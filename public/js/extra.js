@@ -1,4 +1,4 @@
-/* Cabecera completa: sombra al desplazar, cuentas animadas y botón de subir. */
+/* Cabecera completa: sombra al desplazar, cuentas animadas. */
 (function () {
   'use strict';
   const { $, $$ } = window.TFutil;
@@ -23,12 +23,4 @@
   };
   const nums = $$('[data-cuenta]');
   if ('IntersectionObserver' in window) { const o = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { contar(e.target); o.unobserve(e.target); } })); nums.forEach((n) => o.observe(n)); } else nums.forEach(contar);
-
-  // Pie: mensaje a WhatsApp con la frase «Necesito…» y copiar el correo.
-  const wa = $('[data-wa-form]');
-  if (wa) wa.addEventListener('submit', (e) => { e.preventDefault(); const t = $('[data-wa-texto]', wa).value.trim(); window.open(wa.dataset.wa.split('?')[0] + '?text=' + encodeURIComponent(t ? 'Hola TiendaFlex, necesito ' + t : 'Hola TiendaFlex, quiero hacer una consulta.'), '_blank', 'noopener,noreferrer'); });
-  $$('[data-copiar]').forEach((b) => b.addEventListener('click', async () => { try { await navigator.clipboard.writeText(b.dataset.copiar); window.TFtoast('Correo copiado'); } catch (_) { window.TFtoast('No se pudo copiar', false); } }));
-
-  const subir = $('[data-subir]');
-  if (subir) { addEventListener('scroll', () => subir.classList.toggle('oculto', window.scrollY < 600), { passive: true }); subir.addEventListener('click', () => window.scrollTo({ top: 0, behavior: quieto ? 'auto' : 'smooth' })); }
 })();

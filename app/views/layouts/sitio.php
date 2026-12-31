@@ -26,6 +26,7 @@ $ruta = substr($ruta, strlen(View::base())) ?: '/';
   <script src="<?= View::asset('js/sitio.js') ?>?v=<?= @filemtime(dirname(__DIR__, 3) . '/public/js/sitio.js') ?>" defer></script>
   <script src="<?= View::asset('js/chat.js') ?>?v=<?= @filemtime(dirname(__DIR__, 3) . '/public/js/chat.js') ?>" defer></script>
   <script src="<?= View::asset('js/navegacion.js') ?>?v=<?= @filemtime(dirname(__DIR__, 3) . "/public/js/navegacion.js") ?>" defer></script>
+  <script src="<?= View::asset('js/pie.js') ?>?v=<?= @filemtime(dirname(__DIR__, 3) . "/public/js/pie.js") ?>" defer></script>
   <script src="<?= View::asset('js/extra.js') ?>?v=<?= @filemtime(dirname(__DIR__, 3) . '/public/js/extra.js') ?>" defer></script>
 </body>
 </html>
