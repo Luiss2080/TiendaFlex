@@ -12,7 +12,7 @@ return [
     'cifras' => [
         ['label' => 'Clientes', 'sql' => "SELECT COUNT(*) v FROM users WHERE role = 'cliente'", 'icono' => 'users', 'color' => 'naranja', 'nota' => 'registrados'],
         ['label' => 'Con compras', 'anillo' => true, 'sql' => "SELECT COUNT(DISTINCT user_id) v FROM orders WHERE user_id IS NOT NULL", 'icono' => 'shopping-bag', 'color' => 'violeta', 'nota' => 'han comprado'],
-        ['label' => 'Gasto total', 'dato' => 'SELECT CONCAT(COUNT(DISTINCT user_id), \' clientes compraron\') v FROM orders WHERE user_id IS NOT NULL AND status <> \'cancelado\'', 'sql' => "SELECT COALESCE(SUM(total_amount),0) v FROM orders WHERE user_id IS NOT NULL AND status <> 'cancelado'", 'icono' => 'banknote', 'color' => 'turquesa', 'formato' => 'dinero', 'nota' => 'acumulado'],
+        ['label' => 'Gasto total', 'dato' => 'SELECT CONCAT(COUNT(DISTINCT user_id), \' con compras vigentes\') v FROM orders WHERE user_id IS NOT NULL AND status <> \'cancelado\'', 'sql' => "SELECT COALESCE(SUM(total_amount),0) v FROM orders WHERE user_id IS NOT NULL AND status <> 'cancelado'", 'icono' => 'banknote', 'color' => 'turquesa', 'formato' => 'dinero', 'nota' => 'acumulado'],
         ['label' => 'Inactivos', 'anillo' => true, 'sql' => "SELECT COUNT(*) v FROM users WHERE role = 'cliente' AND active = 0", 'icono' => 'x', 'color' => 'naranja', 'nota' => 'sin acceso'],
     ],
     'columnas' => [
