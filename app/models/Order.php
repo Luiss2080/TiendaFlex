@@ -64,6 +64,12 @@ class Order extends Model
         }
     }
 
+    /** Cuántos pedidos llegaron a su destino: es la cifra que muestra la portada. */
+    public function entregados()
+    {
+        return (int)($this->db->selectOne("SELECT COUNT(*) v FROM orders WHERE status = 'entregado'")['v'] ?? 0);
+    }
+
     public function byNumber($numero)
     {
         $o = $this->db->selectOne('SELECT o.*, z.name AS zone_name, z.eta_minutes FROM orders o

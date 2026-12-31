@@ -1,5 +1,5 @@
 <?php /* Banda de cifras con cuenta animada y sellos de confianza. */
-$datos = [[count($zonas), 'zonas de entrega', 'map-pin', ''], [array_sum(array_column($categorias, 'products_count')), 'productos en stock', 'package', ''], [48, 'pedidos entregados de ejemplo', 'package-check', '+'], [60, 'minutos desde el centro', 'clock', '']]; ?>
+$datos = [[count($zonas), 'zonas de entrega', 'map-pin', ''], [array_sum(array_column($categorias, 'products_count')), 'productos en stock', 'package', ''], [$entregados, 'pedidos entregados de ejemplo', 'package-check', ''], [60, 'minutos desde el centro', 'clock', '']]; ?>
 <section class="relative overflow-hidden bg-ciruela-900 py-14 text-white fondo-cuadricula" aria-label="TiendaFlex en cifras">
   <?php $deco = 'b'; include __DIR__ . '/../partials/deco.php'; ?>
   <div class="relative z-10 mx-auto max-w-7xl px-4 text-center">

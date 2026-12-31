@@ -13,6 +13,7 @@ class HomeController extends Controller
             'ofertas' => $productos->offers(4),
             'zonas' => (new ShippingZone())->active(),
             'resenas' => (new Review())->latestApproved(3),
+            'entregados' => (new Order())->entregados(),
             'rango' => $productos->priceRange(),
         ]);
     }
