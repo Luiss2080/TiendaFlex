@@ -11,7 +11,7 @@ return [
         ['label' => 'Marcas', 'sql' => 'SELECT COUNT(*) v FROM brands', 'icono' => 'badge-check', 'color' => 'turquesa', 'nota' => 'registradas'],
         ['label' => 'Activas', 'anillo' => true, 'sql' => 'SELECT COUNT(*) v FROM brands WHERE active = 1', 'icono' => 'check-circle', 'color' => 'violeta', 'nota' => 'visibles'],
         ['label' => 'Con productos', 'anillo' => true, 'sql' => 'SELECT COUNT(DISTINCT brand_id) v FROM products', 'icono' => 'package', 'color' => 'naranja', 'nota' => 'en catálogo'],
-        ['label' => 'Productos', 'sql' => 'SELECT COUNT(*) v FROM products WHERE brand_id IS NOT NULL', 'icono' => 'boxes', 'color' => 'turquesa', 'nota' => 'con marca'],
+        ['label' => 'Productos', 'dato' => 'SELECT CONCAT(SUM(brand_id IS NULL), \' sin marca\') v FROM products', 'sql' => 'SELECT COUNT(*) v FROM products WHERE brand_id IS NOT NULL', 'icono' => 'boxes', 'color' => 'turquesa', 'nota' => 'con marca'],
     ],
     'columnas' => [
         ['key' => 'name', 'label' => 'Marca', 'icono' => 'badge-check', 'tipo' => 'texto'],

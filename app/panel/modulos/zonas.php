@@ -11,8 +11,8 @@ return [
     'cifras' => [
         ['label' => 'Zonas', 'sql' => 'SELECT COUNT(*) v FROM shipping_zones', 'icono' => 'map-pin', 'color' => 'violeta', 'nota' => 'cubiertas'],
         ['label' => 'Envío medio', 'dato' => 'SELECT CONCAT(COUNT(*), \' zonas activas\') v FROM shipping_zones WHERE active = 1', 'sql' => 'SELECT COALESCE(AVG(price),0) v FROM shipping_zones WHERE active = 1', 'icono' => 'banknote', 'color' => 'naranja', 'formato' => 'dinero', 'nota' => 'por pedido'],
-        ['label' => 'Entrega más rápida', 'sql' => 'SELECT COALESCE(MIN(eta_minutes),0) v FROM shipping_zones WHERE active = 1', 'icono' => 'clock', 'color' => 'turquesa', 'nota' => 'minutos'],
-        ['label' => 'Pedidos con zona', 'sql' => 'SELECT COUNT(*) v FROM orders WHERE zone_id IS NOT NULL', 'icono' => 'receipt', 'color' => 'violeta', 'nota' => 'registrados'],
+        ['label' => 'Entrega más rápida', 'dato' => 'SELECT CONCAT(\'Más lejana: \', COALESCE(MAX(eta_minutes),0), \' min\') v FROM shipping_zones WHERE active = 1', 'sql' => 'SELECT COALESCE(MIN(eta_minutes),0) v FROM shipping_zones WHERE active = 1', 'icono' => 'clock', 'color' => 'turquesa', 'nota' => 'minutos'],
+        ['label' => 'Pedidos con zona', 'dato' => 'SELECT CONCAT(COUNT(*), \' pedidos en total\') v FROM orders', 'sql' => 'SELECT COUNT(*) v FROM orders WHERE zone_id IS NOT NULL', 'icono' => 'receipt', 'color' => 'violeta', 'nota' => 'registrados'],
     ],
     'columnas' => [
         ['key' => 'name', 'label' => 'Zona', 'icono' => 'map-pin', 'tipo' => 'texto'],

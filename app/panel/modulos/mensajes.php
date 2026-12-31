@@ -11,7 +11,7 @@ return [
         ['label' => 'Mensajes', 'sql' => 'SELECT COUNT(*) v FROM contact_messages', 'icono' => 'inbox', 'color' => 'turquesa', 'nota' => 'recibidos'],
         ['label' => 'Nuevos', 'anillo' => true, 'sql' => "SELECT COUNT(*) v FROM contact_messages WHERE status = 'nuevo'", 'icono' => 'mail', 'color' => 'naranja', 'nota' => 'sin leer'],
         ['label' => 'Respondidos', 'anillo' => true, 'sql' => "SELECT COUNT(*) v FROM contact_messages WHERE status = 'respondido'", 'icono' => 'check-circle', 'color' => 'violeta', 'nota' => 'atendidos'],
-        ['label' => 'Últimos 7 días', 'sql' => 'SELECT COUNT(*) v FROM contact_messages WHERE created_at >= (NOW() - INTERVAL 7 DAY)', 'icono' => 'calendar', 'color' => 'turquesa', 'nota' => 'recientes'],
+        ['label' => 'Últimos 7 días', 'dato' => 'SELECT CONCAT(COUNT(*), \' en total\') v FROM contact_messages', 'sql' => 'SELECT COUNT(*) v FROM contact_messages WHERE created_at >= (NOW() - INTERVAL 7 DAY)', 'icono' => 'calendar', 'color' => 'turquesa', 'nota' => 'recientes'],
     ],
     'columnas' => [
         ['key' => 'name', 'label' => 'Remitente', 'icono' => 'user', 'tipo' => 'persona', 'sub' => 'email'],

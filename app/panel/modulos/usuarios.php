@@ -11,7 +11,7 @@ return [
         ['label' => 'Personal', 'sql' => "SELECT COUNT(*) v FROM users WHERE role <> 'cliente'", 'icono' => 'users', 'color' => 'violeta', 'nota' => 'con acceso'],
         ['label' => 'Activos', 'anillo' => true, 'sql' => "SELECT COUNT(*) v FROM users WHERE role <> 'cliente' AND active = 1", 'icono' => 'check-circle', 'color' => 'turquesa', 'nota' => 'pueden entrar'],
         ['label' => 'Administradores', 'anillo' => true, 'sql' => "SELECT COUNT(*) v FROM users WHERE role = 'admin'", 'icono' => 'key-round', 'color' => 'naranja', 'nota' => 'acceso total'],
-        ['label' => 'Ingresos recientes', 'sql' => "SELECT COUNT(*) v FROM users WHERE role <> 'cliente' AND last_login_at >= (NOW() - INTERVAL 7 DAY)", 'icono' => 'log-in', 'color' => 'violeta', 'nota' => 'esta semana'],
+        ['label' => 'Ingresos recientes', 'dato' => 'SELECT CONCAT(COUNT(*), \' cuentas del personal\') v FROM users WHERE role <> \'cliente\'', 'sql' => "SELECT COUNT(*) v FROM users WHERE role <> 'cliente' AND last_login_at >= (NOW() - INTERVAL 7 DAY)", 'icono' => 'log-in', 'color' => 'violeta', 'nota' => 'esta semana'],
     ],
     'columnas' => [
         ['key' => 'name', 'label' => 'Persona', 'icono' => 'user', 'tipo' => 'persona', 'sub' => 'email'],

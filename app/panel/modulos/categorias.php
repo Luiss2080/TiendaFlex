@@ -11,7 +11,7 @@ return [
         ['label' => 'Categorías', 'sql' => 'SELECT COUNT(*) v FROM categories', 'icono' => 'tags', 'color' => 'naranja', 'nota' => 'en total'],
         ['label' => 'Activas', 'anillo' => true, 'sql' => 'SELECT COUNT(*) v FROM categories WHERE active = 1', 'icono' => 'check-circle', 'color' => 'violeta', 'nota' => 'visibles'],
         ['label' => 'Destacadas', 'anillo' => true, 'sql' => 'SELECT COUNT(*) v FROM categories WHERE featured = 1', 'icono' => 'star', 'color' => 'turquesa', 'nota' => 'en inicio'],
-        ['label' => 'Productos', 'sql' => 'SELECT COUNT(*) v FROM products', 'icono' => 'package', 'color' => 'naranja', 'nota' => 'clasificados'],
+        ['label' => 'Productos', 'dato' => 'SELECT CONCAT(COUNT(DISTINCT category_id), \' categorías con productos\') v FROM products', 'sql' => 'SELECT COUNT(*) v FROM products', 'icono' => 'package', 'color' => 'naranja', 'nota' => 'clasificados'],
     ],
     'columnas' => [
         ['key' => 'name', 'label' => 'Categoría', 'icono' => 'tags', 'tipo' => 'texto'],
