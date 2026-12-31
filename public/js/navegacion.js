@@ -15,9 +15,13 @@
   grupos.forEach((g) => {
     const b = $('[data-grupo-boton]', g), p = $('[data-grupo-panel]', g);
     const abierto = () => !p.classList.contains('oculto');
-    b.addEventListener('click', () => { cerrarTodos(g); poner(g, !abierto()); });
-    g.addEventListener('mouseenter', () => { if (hover.matches) { cerrarTodos(g); poner(g, true); } });
-    g.addEventListener('mouseleave', () => { if (hover.matches) g._t = setTimeout(() => poner(g, false), 170); });
+    b.addEventListener('click', () => {
+      cerrarTodos(g);
+      if (g._hover && abierto()) { g._hover = false; return; } // abierto al pasar el puntero: el clic lo deja fijo
+      poner(g, !abierto());
+    });
+    g.addEventListener('mouseenter', () => { if (hover.matches) { cerrarTodos(g); g._hover = !abierto(); poner(g, true); } });
+    g.addEventListener('mouseleave', () => { if (hover.matches) { g._hover = false; g._t = setTimeout(() => poner(g, false), 170); } });
     g.addEventListener('focusout', (e) => { if (!g.contains(e.relatedTarget)) poner(g, false); });
     g.addEventListener('keydown', (e) => {
       const items = $$('a', p), i = items.indexOf(document.activeElement);
