@@ -41,9 +41,6 @@
   $$('[data-flash]').forEach((f) => setTimeout(() => f.remove(), 6000));
   document.addEventListener('click', (e) => { const b = e.target.closest('[data-cerrar-flash]'); if (b) b.closest('[data-flash]').remove(); });
 
-  // Menú móvil
-  const ab = $('[data-menu-abrir]'), menu = $('#menu-movil');
-  if (ab && menu) ab.addEventListener('click', () => { const abierto = menu.classList.toggle('oculto') === false; ab.setAttribute('aria-expanded', abierto); });
 
   // Buscador con sugerencias
   const bus = $('[data-buscador]');
