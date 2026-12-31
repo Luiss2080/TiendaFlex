@@ -25,6 +25,7 @@ $ruta = substr($ruta, strlen(View::base())) ?: '/';
   <script>window.TF = {url: <?= json_encode(View::url('/')) ?>, csrf: <?= json_encode(View::csrf()) ?>, whatsapp: <?= json_encode(whatsapp_url('Hola TiendaFlex, quisiera ayuda con mi compra.')) ?>};</script>
   <script src="<?= View::asset('js/sitio.js') ?>?v=<?= @filemtime(dirname(__DIR__, 3) . '/public/js/sitio.js') ?>" defer></script>
   <script src="<?= View::asset('js/chat.js') ?>?v=<?= @filemtime(dirname(__DIR__, 3) . '/public/js/chat.js') ?>" defer></script>
+  <script src="<?= View::asset('js/navegacion.js') ?>?v=<?= @filemtime(dirname(__DIR__, 3) . "/public/js/navegacion.js") ?>" defer></script>
   <script src="<?= View::asset('js/extra.js') ?>?v=<?= @filemtime(dirname(__DIR__, 3) . '/public/js/extra.js') ?>" defer></script>
 </body>
 </html>

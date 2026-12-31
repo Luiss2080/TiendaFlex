@@ -1,5 +1,4 @@
-<?php
-$enlaces = [['/', 'Inicio', 'home'], ['/tienda?oferta=1', 'Ofertas', 'percent'], ['/#flex-hora', 'Flex Hora', 'clock'], ['/seguimiento', 'Seguir pedido', 'route'], ['/nosotros', 'Nosotros', 'users'], ['/contacto', 'Contacto', 'mail']];
+<?php include __DIR__ . "/../partials/nav_datos.php";
 $oferta = !empty($_GET['oferta']);
 $activo = function ($h) use ($ruta, $oferta) {
     if ($h === '/') { return $ruta === '/'; }
@@ -24,34 +23,13 @@ $at = atencion_estado();
   <div class="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 transition-all group-data-[s=1]/h:py-1.5">
     <button type="button" data-menu-abrir class="inline-flex size-11 items-center justify-center rounded-2xl bg-white text-ciruela-900 shadow lg:hidden" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-movil"><?= icono('menu', 'size-6') ?></button>
     <?php include __DIR__ . '/../partials/logo.php'; ?>
-    <nav class="mx-auto hidden items-center gap-1 lg:flex" aria-label="Principal">
-      <a href="<?= View::url('/') ?>" class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2 text-sm font-bold transition xl:px-4 <?= $activo('/') ? 'bg-ciruela-900 text-white' : 'text-ciruela-900 hover:bg-violeta-100' ?>"><?= icono('home', 'size-4') ?>Inicio</a>
-      <div data-mega>
-        <button type="button" data-mega-boton aria-expanded="false" aria-controls="mega-tienda" class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2 text-sm font-bold transition xl:px-4 <?= $enTienda ? 'bg-ciruela-900 text-white' : 'text-ciruela-900 hover:bg-violeta-100' ?>"><?= icono('store', 'size-4') ?>Tienda<?= icono('chevron-down', 'size-4 transition [[aria-expanded=true]_&]:rotate-180') ?></button>
-        <div id="mega-tienda" data-mega-panel class="oculto absolute left-1/2 top-full z-50 w-[58rem] max-w-[calc(100vw-2rem)] -translate-x-1/2 pt-1">
-          <div class="relative grid grid-cols-[1.5fr_1fr_1fr] gap-4 rounded-3xl border-2 border-ciruela-900/10 bg-white p-4 shadow-2xl animate-entrar">
-            
-            <ul class="grid grid-cols-2 gap-2">
-              <?php foreach ($catsNav as $c): ?>
-                <li><a href="<?= View::url('tienda/categoria/' . $c['slug']) ?>" class="group flex items-center gap-3 rounded-2xl p-3 transition hover:bg-violeta-50"><span class="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-violeta-100 text-violeta-700 transition group-hover:bg-violeta-600 group-hover:text-white"><?= icono($c['icon'], 'size-6') ?></span><span class="leading-tight"><strong class="block text-sm text-ciruela-900"><?= e($c['name']) ?></strong><span class="text-xs text-slate-500"><?= (int)$c['products_count'] ?> productos</span></span></a></li>
-              <?php endforeach; ?>
-              <li><a href="<?= View::url('tienda') ?>" class="flex h-full items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-violeta-600/40 p-3 text-sm font-extrabold text-violeta-700 hover:bg-violeta-50"><?= icono('arrow-right', 'size-4') ?>Ver todo</a></li>
-            </ul>
-            <div class="rounded-2xl bg-violeta-50 p-4 text-center"><p class="mb-3 flex items-center justify-center gap-2 font-display text-sm font-extrabold text-ciruela-900"><?= icono('badge-check', 'size-4 text-naranja-500') ?>Marcas</p>
-              <ul class="space-y-1.5"><?php foreach ($marcasNav as $m): ?><li><a href="<?= View::url('tienda?q=' . rawurlencode($m['name'])) ?>" class="flex items-center justify-center gap-2 rounded-xl bg-white px-3 py-2 text-sm font-bold text-ciruela-900 transition hover:-translate-y-0.5 hover:bg-violeta-600 hover:text-white"><?= icono('tag', 'size-4') . e($m['name']) ?></a></li><?php endforeach; ?></ul></div>
-            <a href="<?= View::url('/#flex-hora') ?>" class="relative flex flex-col items-center justify-center gap-2 overflow-hidden rounded-2xl bg-gradient-to-br from-ciruela-900 to-violeta-700 p-5 text-center text-white fondo-anillos">
-              <svg class="size-20 animate-flotar" aria-hidden="true"><use href="#flexi"/></svg>
-              <strong class="font-display text-base">Flex Hora</strong><span class="text-xs text-violeta-100">Elige tu zona y mira a qué hora te llega.</span>
-              <span class="inline-flex items-center gap-1.5 rounded-full bg-naranja-500 px-3 py-1.5 text-xs font-extrabold"><?= icono('clock', 'size-3.5') ?>Calcular</span>
-            </a>
-          </div>
-        </div>
-      </div>
-      <?php foreach (array_slice($enlaces, 1) as $e): ?>
-        <a href="<?= View::url($e[0]) ?>" class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2 text-sm font-bold transition xl:px-4 <?= $activo($e[0]) ? 'bg-ciruela-900 text-white' : 'text-ciruela-900 hover:bg-violeta-100' ?>"><?= icono($e[2], 'size-4') . e($e[1]) ?></a>
-      <?php endforeach; ?>
+    <nav class="mx-auto hidden items-center gap-0.5 lg:flex" aria-label="Principal">
+      <?php include __DIR__ . '/../partials/nav_tienda.php'; ?>
+      <a href="<?= View::url('/tienda?oferta=1') ?>" class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2 text-sm font-bold transition xl:px-4 <?= $activo('/tienda?oferta=1') ? 'bg-ciruela-900 text-white' : 'text-naranja-600 hover:bg-naranja-100' ?>"><?= icono('percent', 'size-4') ?>Ofertas</a>
+      <?php foreach ($nav_grupos as $gid => $g) { include __DIR__ . '/../partials/nav_grupo.php'; } ?>
     </nav>
     <div class="ml-auto flex items-center gap-2">
+      <a href="<?= View::url('/#flex-hora') ?>" class="hidden h-11 items-center gap-2 whitespace-nowrap rounded-2xl bg-naranja-500 px-4 text-sm font-extrabold text-white shadow-lg shadow-naranja-500/30 transition hover:-translate-y-0.5 hover:bg-naranja-600 xl:inline-flex"><?= icono('clock', 'size-4') ?>Calcular envío</a>
       <div class="relative" data-buscador>
         <button type="button" data-buscar-abrir class="inline-flex size-11 items-center justify-center rounded-2xl bg-white text-ciruela-900 shadow hover:bg-violeta-100" aria-label="Buscar productos"><?= icono('search', 'size-5') ?></button>
         <div data-buscar-panel class="oculto absolute right-0 top-14 z-50 w-[min(92vw,26rem)] rounded-3xl border-2 border-ciruela-900/10 bg-white p-3 shadow-2xl">
@@ -63,7 +41,7 @@ $at = atencion_estado();
       <a href="<?= View::url('carrito') ?>" class="relative inline-flex h-11 items-center gap-2 rounded-2xl bg-violeta-600 px-4 text-sm font-extrabold text-white shadow-md transition hover:bg-naranja-500" aria-label="Carrito, <?= (int)$cartCount ?> artículos"><?= icono('shopping-cart', 'size-5') ?><span class="hidden sm:inline">Carrito</span>
         <span data-carrito-contador class="inline-flex min-w-6 items-center justify-center rounded-full bg-white px-1.5 text-xs font-extrabold text-ciruela-900"><?= (int)$cartCount ?></span></a>
       <div class="relative hidden md:block" data-cuenta-menu>
-        <button type="button" data-cuenta-boton aria-expanded="false" class="inline-flex h-11 items-center gap-2 rounded-2xl border-2 border-ciruela-900 px-4 text-sm font-extrabold text-ciruela-900 transition hover:bg-ciruela-900 hover:text-white"><?= icono("user", "size-4") ?><span class="hidden whitespace-nowrap 2xl:inline"><?= $usuario ? e(explode(" ", (string)($usuario["name"] ?? "Cuenta"))[0]) : "Mi cuenta" ?></span><span class="sr-only 2xl:hidden">Mi cuenta</span><?= icono('chevron-down', 'size-4') ?></button>
+        <button type="button" data-cuenta-boton aria-expanded="false" aria-haspopup="true" class="relative inline-flex size-11 items-center justify-center rounded-full border-2 border-ciruela-900 bg-white text-ciruela-900 transition hover:bg-ciruela-900 hover:text-white" aria-label="<?= $usuario ? 'Mi cuenta de ' . e(explode(' ', (string)($usuario['name'] ?? 'personal'))[0]) : 'Ingreso del personal y mi cuenta' ?>"><?= icono('user', 'size-5') ?><?php if ($usuario): ?><span class="absolute -right-0.5 -top-0.5 size-3.5 rounded-full border-2 border-white bg-emerald-500" aria-hidden="true"></span><?php endif; ?></button>
         <div data-cuenta-panel class="oculto absolute right-0 top-14 z-50 w-72 rounded-3xl border-2 border-ciruela-900/10 bg-white p-4 text-center shadow-2xl animate-entrar">
           <span class="mx-auto inline-flex size-12 items-center justify-center rounded-2xl bg-violeta-600 text-white"><?= icono('user', 'size-6') ?></span>
           <p class="mt-2 font-display text-sm font-extrabold text-ciruela-900"><?= $usuario ? e($usuario['name'] ?? 'Personal') : 'Hola, ¿qué buscas hoy?' ?></p>
@@ -78,15 +56,5 @@ $at = atencion_estado();
       </div>
     </div>
   </div>
-  <div id="menu-movil" class="oculto max-h-[75dvh] overflow-y-auto border-t border-ciruela-900/10 bg-crema px-4 pb-4 lg:hidden">
-    <nav class="grid gap-1 pt-3" aria-label="Móvil">
-      <a href="<?= View::url('/') ?>" class="inline-flex items-center gap-3 rounded-2xl px-4 py-3 text-base font-bold <?= $activo('/') ? 'bg-ciruela-900 text-white' : 'bg-white text-ciruela-900' ?>"><?= icono('home', 'size-5') ?>Inicio</a>
-      <details class="rounded-2xl bg-white" <?= $enTienda ? 'open' : '' ?>><summary class="flex cursor-pointer list-none items-center gap-3 px-4 py-3 text-base font-bold text-ciruela-900 [&::-webkit-details-marker]:hidden"><?= icono('store', 'size-5') ?>Tienda<?= icono('chevron-down', 'ml-auto size-5') ?></summary>
-        <ul class="grid gap-1 px-2 pb-2"><?php foreach ($catsNav as $c): ?><li><a href="<?= View::url('tienda/categoria/' . $c['slug']) ?>" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-bold text-ciruela-900 hover:bg-violeta-50"><?= icono($c['icon'], 'size-5 text-violeta-600') . e($c['name']) ?><span class="ml-auto text-xs text-slate-500"><?= (int)$c['products_count'] ?></span></a></li><?php endforeach; ?><li><a href="<?= View::url('tienda') ?>" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-extrabold text-violeta-700"><?= icono('arrow-right', 'size-5') ?>Ver todo</a></li></ul></details>
-      <?php foreach (array_slice($enlaces, 1) as $e): ?>
-        <a href="<?= View::url($e[0]) ?>" class="inline-flex items-center gap-3 rounded-2xl px-4 py-3 text-base font-bold <?= $activo($e[0]) ? 'bg-ciruela-900 text-white' : 'bg-white text-ciruela-900' ?>"><?= icono($e[2], 'size-5') . e($e[1]) ?></a>
-      <?php endforeach; ?>
-      <a href="<?= View::url($usuario ? 'panel' : 'login') ?>" class="inline-flex items-center gap-3 rounded-2xl border-2 border-ciruela-900 px-4 py-3 text-base font-extrabold text-ciruela-900"><?= icono('log-in', 'size-5') . ($usuario ? 'Ir al panel' : 'Ingresar al panel') ?></a>
-    </nav>
-  </div>
 </header>
+<?php include __DIR__ . '/../partials/menu_movil.php'; ?>
