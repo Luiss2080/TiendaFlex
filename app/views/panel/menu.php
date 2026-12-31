@@ -29,6 +29,7 @@
     <?php endforeach; ?>
   </nav>
   <div class="border-t border-slate-200 p-3">
+    <div class="txt mb-3 text-center"><p class="mb-1.5 text-xs font-extrabold uppercase tracking-widest text-slate-500">Síguenos <span class="font-semibold normal-case tracking-normal">(de ejemplo)</span></p><?php $redes_clase = 'size-9 bg-violeta-100 text-violeta-700 hover:bg-naranja-500 hover:text-white'; include __DIR__ . '/../partials/redes.php'; ?></div>
     <div class="flex items-center gap-3 rounded-2xl bg-violeta-50 p-3">
       <span class="relative shrink-0"><?= Celda::avatar($yo['name'] ?? 'Usuario') ?><span class="absolute -bottom-0.5 -right-0.5 size-3.5 rounded-full bg-emerald-500 ring-2 ring-white" title="En línea" aria-label="En línea"></span></span>
       <span class="txt min-w-0 leading-tight"><strong class="block truncate text-sm text-ciruela-900"><?= e($yo['name'] ?? 'Usuario') ?></strong><span class="block truncate text-xs text-slate-500"><?= e($yo['email'] ?? '') ?></span><span class="mt-1 inline-block"><?= pastilla('rol', $rol) ?></span></span>
