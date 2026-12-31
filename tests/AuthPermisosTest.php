@@ -39,4 +39,14 @@ class AuthPermisosTest extends TestCase
         unset($_ENV['ACCESO_ADMIN_EMAIL'], $_ENV['ACCESO_ADMIN_CLAVE']);
         $_ENV['APP_ENV'] = $antes;
     }
+
+    public function testNadieBorraSuPropiaCuenta()
+    {
+        Session::set('user_id', 7);
+        $this->assertTrue(Auth::esPropia('usuarios', '7'));
+        $this->assertFalse(Auth::esPropia('usuarios', 8));
+        $this->assertFalse(Auth::esPropia('marcas', 7));
+        Session::remove('user_id');
+        $this->assertFalse(Auth::esPropia('usuarios', 0));
+    }
 }
