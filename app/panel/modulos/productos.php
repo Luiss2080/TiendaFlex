@@ -16,7 +16,7 @@ return [
         ['label' => 'Productos', 'sql' => 'SELECT COUNT(*) v FROM products', 'icono' => 'package', 'color' => 'violeta', 'nota' => 'en catálogo'],
         ['label' => 'Stock bajo', 'anillo' => true, 'sql' => 'SELECT COUNT(*) v FROM products WHERE stock BETWEEN 1 AND 10', 'icono' => 'alert-triangle', 'color' => 'naranja', 'nota' => '10 o menos'],
         ['label' => 'Agotados', 'anillo' => true, 'sql' => 'SELECT COUNT(*) v FROM products WHERE stock < 1', 'icono' => 'x', 'color' => 'turquesa', 'nota' => 'sin unidades'],
-        ['label' => 'Valor en stock', 'sql' => 'SELECT COALESCE(SUM(stock * COALESCE(sale_price, price)),0) v FROM products', 'icono' => 'banknote', 'color' => 'violeta', 'formato' => 'dinero', 'nota' => 'a precio final'],
+        ['label' => 'Valor en stock', 'dato' => 'SELECT CONCAT(COALESCE(SUM(stock),0), \' unidades\') v FROM products', 'sql' => 'SELECT COALESCE(SUM(stock * COALESCE(sale_price, price)),0) v FROM products', 'icono' => 'banknote', 'color' => 'violeta', 'formato' => 'dinero', 'nota' => 'a precio final'],
     ],
     'columnas' => [
         ['key' => 'name', 'label' => 'Producto', 'icono' => 'package', 'tipo' => 'producto'],

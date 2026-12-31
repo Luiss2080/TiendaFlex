@@ -15,8 +15,8 @@ return [
     'cifras' => [
         ['label' => 'Pedidos', 'sql' => 'SELECT COUNT(*) v FROM orders', 'icono' => 'receipt', 'color' => 'violeta', 'nota' => 'registrados'],
         ['label' => 'Por entregar', 'anillo' => true, 'sql' => "SELECT COUNT(*) v FROM orders WHERE status IN ('pendiente','preparando','en_camino')", 'icono' => 'truck', 'color' => 'naranja', 'nota' => 'en curso'],
-        ['label' => 'Ventas cobradas', 'sql' => "SELECT COALESCE(SUM(total_amount),0) v FROM orders WHERE payment_status = 'pagado'", 'icono' => 'banknote', 'color' => 'turquesa', 'formato' => 'dinero', 'nota' => 'pagos simulados'],
-        ['label' => 'Ticket medio', 'sql' => "SELECT COALESCE(AVG(total_amount),0) v FROM orders WHERE status <> 'cancelado'", 'icono' => 'trending-up', 'color' => 'violeta', 'formato' => 'dinero', 'nota' => 'por pedido'],
+        ['label' => 'Ventas cobradas', 'dato' => 'SELECT CONCAT(COUNT(*), \' pedidos pagados\') v FROM orders WHERE payment_status = \'pagado\'', 'sql' => "SELECT COALESCE(SUM(total_amount),0) v FROM orders WHERE payment_status = 'pagado'", 'icono' => 'banknote', 'color' => 'turquesa', 'formato' => 'dinero', 'nota' => 'pagos simulados'],
+        ['label' => 'Ticket medio', 'dato' => 'SELECT CONCAT(\'Mayor: Bs \', FORMAT(COALESCE(MAX(total_amount),0), 2, \'es_ES\')) v FROM orders WHERE status <> \'cancelado\'', 'sql' => "SELECT COALESCE(AVG(total_amount),0) v FROM orders WHERE status <> 'cancelado'", 'icono' => 'trending-up', 'color' => 'violeta', 'formato' => 'dinero', 'nota' => 'por pedido'],
     ],
     'columnas' => [
         ['key' => 'order_number', 'label' => 'Pedido', 'icono' => 'hash', 'tipo' => 'codigo'],

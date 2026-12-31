@@ -11,7 +11,7 @@ return [
     'cifras' => [
         ['label' => 'Reseñas', 'sql' => 'SELECT COUNT(*) v FROM reviews', 'icono' => 'star', 'color' => 'naranja', 'nota' => 'recibidas'],
         ['label' => 'En revisión', 'anillo' => true, 'sql' => 'SELECT COUNT(*) v FROM reviews WHERE approved = 0', 'icono' => 'hourglass', 'color' => 'violeta', 'nota' => 'por aprobar'],
-        ['label' => 'Nota media', 'sql' => 'SELECT COALESCE(ROUND(AVG(rating),1),0) v FROM reviews WHERE approved = 1', 'icono' => 'trending-up', 'color' => 'turquesa', 'formato' => 'nota', 'nota' => 'de 5'],
+        ['label' => 'Nota media', 'dato' => 'SELECT CONCAT(COUNT(*), \' publicadas\') v FROM reviews WHERE approved = 1', 'sql' => 'SELECT COALESCE(ROUND(AVG(rating),1),0) v FROM reviews WHERE approved = 1', 'icono' => 'trending-up', 'color' => 'turquesa', 'formato' => 'nota', 'nota' => 'de 5'],
         ['label' => 'De 5 estrellas', 'anillo' => true, 'sql' => 'SELECT COUNT(*) v FROM reviews WHERE rating = 5', 'icono' => 'badge-check', 'color' => 'naranja', 'nota' => 'máxima nota'],
     ],
     'columnas' => [

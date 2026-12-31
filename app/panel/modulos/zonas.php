@@ -10,7 +10,7 @@ return [
     'filtros' => [['name' => 'anillo', 'label' => 'Anillo', 'col' => 'z.ring', 'opciones' => [['1', '1.er anillo'], ['2', '2.º anillo'], ['3', '3.er anillo'], ['4', '4.º anillo'], ['5', '5.º anillo'], ['6', '6.º anillo']]]],
     'cifras' => [
         ['label' => 'Zonas', 'sql' => 'SELECT COUNT(*) v FROM shipping_zones', 'icono' => 'map-pin', 'color' => 'violeta', 'nota' => 'cubiertas'],
-        ['label' => 'Envío medio', 'sql' => 'SELECT COALESCE(AVG(price),0) v FROM shipping_zones WHERE active = 1', 'icono' => 'banknote', 'color' => 'naranja', 'formato' => 'dinero', 'nota' => 'por pedido'],
+        ['label' => 'Envío medio', 'dato' => 'SELECT CONCAT(COUNT(*), \' zonas activas\') v FROM shipping_zones WHERE active = 1', 'sql' => 'SELECT COALESCE(AVG(price),0) v FROM shipping_zones WHERE active = 1', 'icono' => 'banknote', 'color' => 'naranja', 'formato' => 'dinero', 'nota' => 'por pedido'],
         ['label' => 'Entrega más rápida', 'sql' => 'SELECT COALESCE(MIN(eta_minutes),0) v FROM shipping_zones WHERE active = 1', 'icono' => 'clock', 'color' => 'turquesa', 'nota' => 'minutos'],
         ['label' => 'Pedidos con zona', 'sql' => 'SELECT COUNT(*) v FROM orders WHERE zone_id IS NOT NULL', 'icono' => 'receipt', 'color' => 'violeta', 'nota' => 'registrados'],
     ],

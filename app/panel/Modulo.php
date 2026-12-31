@@ -137,6 +137,8 @@ class Modulo
             } elseif ($i === 0 && array_sum($serie) > 0) {
                 $c['serie'] = $serie;
                 $c['pill'] = '+' . array_sum($serie) . ' en 7 días';
+            } elseif (!empty($f['dato'])) {
+                $c['pill'] = (string)($this->db->selectOne($f['dato'])['v'] ?? '');
             } else {
                 $c['pill'] = '';
             }
