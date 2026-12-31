@@ -52,15 +52,15 @@ include __DIR__ . '/hero.php';
       <div class="mt-4 flex justify-center gap-2"><a href="<?= $base ?>" class="<?= $boton ?> border-2 border-ciruela-900/15 hover:bg-violeta-50">Quitar filtros</a><?php if ($m->puede['crear']): ?><button type="button" data-nuevo class="<?= $boton ?> bg-violeta-600 text-white hover:bg-naranja-500"><?= icono('plus', 'size-4') ?>Nuevo</button><?php endif; ?></div></div>
   <?php else: ?>
     <div class="overflow-x-auto">
-      <table class="w-full min-w-[760px] text-center text-sm">
+      <table class="tabla-tarjetas w-full sm:min-w-[760px] text-center text-sm">
         <thead class="bg-violeta-50 text-xs uppercase tracking-wider text-ciruela-900"><tr>
           <?php foreach ($m->columnas as $c): ?><th scope="col" class="px-2 py-3.5"><span class="inline-flex items-center justify-center gap-1.5 whitespace-nowrap"><?= icono($c['icono'], 'size-4 text-violeta-600') . e($c['label']) ?></span></th><?php endforeach; ?>
           <th scope="col" class="px-2 py-3.5 print:hidden"><span class="inline-flex items-center gap-1.5"><?= icono('more-horizontal', 'size-4 text-violeta-600') ?>Acciones</span></th></tr></thead>
         <tbody class="divide-y divide-slate-100">
           <?php foreach ($res['filas'] as $f): ?>
             <tr class="transition hover:bg-violeta-50/50" data-fila="<?= (int)$f['id'] ?>">
-              <?php foreach ($m->columnas as $c): ?><td class="px-2 py-3 align-middle"><div class="flex justify-center"><?= Celda::render($c['tipo'], $f[$c['key']] ?? null, $f, $c) ?></div></td><?php endforeach; ?>
-              <td class="px-2 py-3 print:hidden"><div class="flex justify-center gap-1.5">
+              <?php foreach ($m->columnas as $c): ?><td data-label="<?= e($c['label']) ?>" class="px-2 py-3 align-middle"><div class="flex justify-center"><?= Celda::render($c['tipo'], $f[$c['key']] ?? null, $f, $c) ?></div></td><?php endforeach; ?>
+              <td data-label="Acciones" class="px-2 py-3 print:hidden"><div class="flex justify-center gap-1.5">
                 <button type="button" data-ver="<?= (int)$f['id'] ?>" class="inline-flex size-9 items-center justify-center rounded-xl bg-turquesa-100 text-turquesa-700 transition hover:bg-turquesa-500 hover:text-white" aria-label="Ver detalle" title="Ver"><?= icono('eye', 'size-4') ?></button>
                 <?php if ($m->puede['editar']): ?><button type="button" data-editar="<?= (int)$f['id'] ?>" class="inline-flex size-9 items-center justify-center rounded-xl bg-violeta-100 text-violeta-700 transition hover:bg-violeta-600 hover:text-white" aria-label="Editar" title="Editar"><?= icono('pencil', 'size-4') ?></button><?php endif; ?>
                 <?php if ($m->puede['borrar']): ?><button type="button" data-borrar="<?= (int)$f['id'] ?>" data-nombre="<?= e(strip_tags((string)($f[$m->ver['titulo']] ?? 'este registro'))) ?>" class="inline-flex size-9 items-center justify-center rounded-xl bg-rose-100 text-rose-700 transition hover:bg-rose-600 hover:text-white" aria-label="Borrar" title="Borrar"><?= icono('trash-2', 'size-4') ?></button><?php endif; ?>

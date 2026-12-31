@@ -113,3 +113,16 @@
   body[data-p="1"] #menu-lateral [data-grupo-lista] { display: none; }
   body[data-p="1"] .panel-envoltura { padding-left: 5rem; }
 }
+
+/* Tablas del panel en celular: cada fila es una tarjeta centrada con su etiqueta (nada se corta en el borde). */
+@media (max-width: 639px) {
+  .tabla-tarjetas thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .tabla-tarjetas, .tabla-tarjetas tbody { display: block; }
+  .tabla-tarjetas tr { display: grid; grid-template-columns: 1fr 1fr; margin: .75rem; padding: .5rem; border-radius: 1.25rem; background: #fff; box-shadow: 0 0 0 1px rgb(226 232 240); }
+  .tabla-tarjetas td { display: flex; flex-direction: column; align-items: center; gap: .35rem; padding: .6rem .5rem; text-align: center; border-bottom: 1px dashed rgb(226 232 240); }
+  .tabla-tarjetas td:last-child { border-bottom: 0; }
+  .tabla-tarjetas td::before { content: attr(data-label); font-size: .7rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: rgb(100 116 139); }
+}
+@media (max-width: 639px) {
+  .tabla-tarjetas td:first-child, .tabla-tarjetas td:last-child { grid-column: 1 / -1; }
+}
