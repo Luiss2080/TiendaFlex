@@ -16,15 +16,18 @@ class ChatService
         $this->zonas = $zonas ?: new ShippingZone();
     }
 
+    /** Preguntas frecuentes del chat: id, etiqueta, descripción corta e icono (las pinta el widget y las usan las respuestas rápidas). */
     public static function menu()
     {
         return [
-            ['id' => 'envio', 'etiqueta' => 'Costos y tiempos de envío'],
-            ['id' => 'pago', 'etiqueta' => 'Cómo pagar'],
-            ['id' => 'ofertas', 'etiqueta' => 'Ofertas de hoy'],
-            ['id' => 'regalo', 'etiqueta' => 'Regalo según mi presupuesto'],
-            ['id' => 'seguimiento', 'etiqueta' => 'Seguir mi pedido'],
-            ['id' => 'asesor', 'etiqueta' => 'Hablar con una persona'],
+            ['id' => 'envio', 'etiqueta' => 'Costos y tiempos de envío', 'detalle' => 'Por anillo y hora de entrega', 'icono' => 'truck'],
+            ['id' => 'pago', 'etiqueta' => 'Cómo pagar', 'detalle' => 'QR, tarjeta o contra entrega (simulados)', 'icono' => 'credit-card'],
+            ['id' => 'ofertas', 'etiqueta' => 'Ofertas de hoy', 'detalle' => 'Lo que está rebajado ahora mismo', 'icono' => 'percent'],
+            ['id' => 'regalo', 'etiqueta' => 'Regalo según mi presupuesto', 'detalle' => 'Solo lo que sí hay en stock', 'icono' => 'gift'],
+            ['id' => 'seguimiento', 'etiqueta' => 'Seguir mi pedido', 'detalle' => 'Con tu número y tu teléfono', 'icono' => 'route'],
+            ['id' => 'devolucion', 'etiqueta' => 'Cambios y garantía', 'detalle' => '7 días con tu número de pedido', 'icono' => 'rotate-ccw'],
+            ['id' => 'horario', 'etiqueta' => 'Horario de atención', 'detalle' => 'Lunes a sábado, 9:00 a 19:00', 'icono' => 'clock'],
+            ['id' => 'asesor', 'etiqueta' => 'Hablar con una persona', 'detalle' => 'Te pasamos al equipo por WhatsApp', 'icono' => 'whatsapp'],
         ];
     }
 
@@ -86,7 +89,7 @@ class ChatService
             $v = FlexService::ventana($ahora, $z['eta_minutes']);
             $lineas[] = $z['name'] . ': ' . dinero_txt($z['price']) . ' · ' . $v['etiqueta'];
         }
-        $texto = "Entregamos en toda la mancha urbana, de lunes a sábado de 9:00 a 19:00. Si pides ahora:\n• " . implode("\n• ", array_slice($lineas, 0, 5));
+        $texto = "Entregamos en la mancha urbana, de lunes a sábado de 9:00 a 19:00. Estas ventanas son estimadas (tienda de ejemplo; no hay reparto real). Si pides ahora:\n• " . implode("\n• ", array_slice($lineas, 0, 5));
         return $this->base($texto, ['enlace' => ['etiqueta' => 'Calcular mi envío', 'url' => View::url('/#flex-hora')],
             'opciones' => [['id' => 'pago', 'etiqueta' => 'Cómo pagar'], ['id' => 'ofertas', 'etiqueta' => 'Ofertas de hoy']]]);
     }
