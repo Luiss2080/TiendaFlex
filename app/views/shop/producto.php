@@ -44,7 +44,7 @@ $desc = Product::discountPercent($p); $agotado = (int)$p['stock'] < 1;
   <div>
     <h2 class="mb-4 flex items-center justify-center gap-2 font-display text-2xl font-extrabold text-ciruela-900"><?= icono("star", "size-6 text-naranja-500") ?>Reseñas</h2>
     <?php if (!$resenas): ?><p class="rounded-2xl border-2 border-dashed border-violeta-600/30 bg-white p-6 text-slate-600">Todavía no hay reseñas aprobadas. ¡Sé la primera persona en opinar!</p><?php endif; ?>
-    <ul class="space-y-3"><?php foreach ($resenas as $r): ?><li class="rounded-2xl bg-white p-4 ring-1 ring-slate-200"><div class="flex items-center justify-between gap-2"><strong class="text-sm text-ciruela-900"><?= e($r['author']) ?></strong><?php $nota = $r['rating']; include __DIR__ . '/../partials/estrellas.php'; ?></div><p class="mt-1 text-sm text-slate-700"><?= e($r['comment']) ?></p></li><?php endforeach; ?></ul>
+    <ul class="space-y-3"><?php foreach ($resenas as $r): ?><li class="rounded-2xl bg-white p-4 text-center ring-1 ring-slate-200"><div class="flex flex-col items-center gap-1"><strong class="text-sm text-ciruela-900"><?= e($r['author']) ?></strong><?php $nota = $r['rating']; include __DIR__ . '/../partials/estrellas.php'; ?></div><p class="mt-1 text-sm text-slate-700"><?= e($r['comment']) ?></p></li><?php endforeach; ?></ul>
   </div>
   <form method="post" action="<?= View::url('producto/' . $p['slug'] . '/resena') ?>" class="space-y-3 rounded-3xl border-2 border-ciruela-900/10 bg-white p-6">
     <input type="hidden" name="csrf_token" value="<?= e(View::csrf()) ?>">

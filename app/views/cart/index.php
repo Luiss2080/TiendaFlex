@@ -30,7 +30,7 @@
       <?php endforeach; ?>
     </ul>
     <aside class="h-fit space-y-4 rounded-3xl bg-ciruela-900 p-6 text-white lg:sticky lg:top-28">
-      <h2 class="font-display text-xl font-extrabold">Resumen</h2>
+      <h2 class="text-center font-display text-xl font-extrabold">Resumen</h2>
       <div>
         <label for="zona" class="mb-1.5 flex items-center gap-2 text-sm font-bold"><?= icono('map-pin', 'size-4 text-naranja-400') ?>Zona de entrega</label>
         <select id="zona" data-zona-carrito class="w-full rounded-xl border-2 border-white/20 bg-ciruela-950 px-3 py-3 text-sm font-bold text-white outline-none focus:border-turquesa-400">
