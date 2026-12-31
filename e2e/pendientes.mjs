@@ -16,7 +16,7 @@ await cap('pedido-listo');
 for (const [n, u] of [['nosotros', '/nosotros'], ['contacto', '/contacto'], ['seguimiento', '/seguimiento'], ['privacidad', '/legal/privacidad']]) { await page.goto(BASE + u, { waitUntil: 'networkidle' }); await cap(n); }
 await page.goto(BASE + '/contacto'); await page.fill('[name=name]', 'Prueba e2e'); await page.fill('[name=email]', 'e2e-prueba@tiendaflex.example');
 await page.fill('[name=subject]', 'Consulta de ejemplo'); await page.fill('[name=message]', '[e2e] Mensaje de prueba para verificar el formulario.');
-await page.click('form button[type=submit]'); await page.waitForLoadState('networkidle'); await cap('contacto-enviado', false);
+await page.click('form[action$="contacto"] button'); await page.waitForLoadState('networkidle'); await cap('contacto-enviado', false);
 await page.goto(BASE + '/producto/zapatilla-urbana-camba', { waitUntil: 'networkidle' });
 const rf = page.locator('form[action*=resena]'); console.log('form reseña:', await rf.count());
 if (await rf.count()) { await rf.locator('[name=author]').fill('Prueba e2e'); await rf.locator('[name=comment]').fill('[e2e] Reseña de prueba.'); const r = rf.locator('[name=rating]'); await r.selectOption('5'); await rf.locator('button').click(); await page.waitForLoadState('networkidle'); await cap('resena-enviada', false); }
