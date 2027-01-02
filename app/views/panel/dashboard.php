@@ -41,8 +41,8 @@ $sum = max(1, array_sum($estados)); $acum = 0; $circ = 2 * M_PI * 15.9;
 <div class="mt-6 grid gap-6 xl:grid-cols-[1.6fr_1fr]">
   <section class="panel-caja rounded-3xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
     <header class="mb-3 flex items-center justify-between"><h2 class="flex items-center gap-2 font-display text-lg font-extrabold text-ciruela-900"><?= icono('receipt', 'size-5 text-violeta-600') ?>Últimos pedidos</h2><?php if (Auth::puede('pedidos')): ?><a href="<?= View::url('panel/m/pedidos') ?>" class="text-sm font-extrabold text-violeta-700 hover:underline">Ver todos</a><?php endif; ?></header>
-    <div class="overflow-x-auto"><table class="w-full text-center text-sm"><thead><tr class="text-xs uppercase tracking-wider text-slate-500"><th class="p-2">Pedido</th><th class="p-2">Cliente</th><th class="p-2">Total</th><th class="p-2">Estado</th></tr></thead><tbody class="divide-y divide-slate-100">
-      <?php foreach ($pedidos as $p): ?><tr><td class="p-2"><?= Celda::render('codigo', $p['order_number']) ?></td><td class="p-2"><?= Celda::persona($p['customer_name'], $p['zona'] ?? '') ?></td><td class="p-2"><?= dinero($p['total_amount'], 'font-bold') ?></td><td class="p-2"><?= pastilla('pedido', $p['status']) ?></td></tr><?php endforeach; ?>
+    <div class="overflow-x-auto"><table class="tabla-tarjetas w-full text-center text-sm"><thead><tr class="text-xs uppercase tracking-wider text-slate-500"><th class="p-2">Pedido</th><th class="p-2">Cliente</th><th class="p-2">Total</th><th class="p-2">Estado</th></tr></thead><tbody class="divide-y divide-slate-100">
+      <?php foreach ($pedidos as $p): ?><tr><td data-label="Pedido" class="p-2"><?= Celda::render('codigo', $p['order_number']) ?></td><td data-label="Cliente" class="p-2"><?= Celda::persona($p['customer_name'], $p['zona'] ?? '') ?></td><td data-label="Total" class="p-2"><?= dinero($p['total_amount'], 'font-bold') ?></td><td data-label="Estado" class="p-2"><?= pastilla('pedido', $p['status']) ?></td></tr><?php endforeach; ?>
     </tbody></table></div>
   </section>
   <div class="space-y-6">
