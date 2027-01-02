@@ -7,6 +7,7 @@
     <div class="mt-6 flex flex-wrap justify-center gap-2"><?= pastilla('pedido', $pedido['status']) . pastilla('pago', $pedido['payment_status']) . pastilla('metodo', $pedido['payment_method']) ?></div>
     <ul class="mt-6 divide-y divide-slate-100 rounded-2xl bg-slate-50 text-left text-sm">
       <?php foreach ($pedido['items'] as $i): ?><li class="flex justify-between gap-3 px-4 py-3"><span><?= (int)$i['quantity'] ?> × <?= e($i['product_name']) ?></span><span><?= dinero($i['total']) ?></span></li><?php endforeach; ?>
+      <?php if ($pedido['discount_amount'] > 0): ?><li class="flex justify-between px-4 py-3 font-bold text-turquesa-700"><span>Combo Resorte</span><span>−<?= dinero($pedido['discount_amount']) ?></span></li><?php endif; ?>
       <li class="flex justify-between px-4 py-3"><span>Envío · <?= e($pedido['zone_name']) ?></span><span><?= dinero($pedido['shipping_amount']) ?></span></li>
       <li class="flex justify-between px-4 py-3 font-display text-lg font-extrabold text-ciruela-900"><span>Total</span><span><?= dinero($pedido['total_amount']) ?></span></li>
     </ul>
