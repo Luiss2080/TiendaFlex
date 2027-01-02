@@ -10,8 +10,8 @@ export function env() {
 export async function entrar(page, rol = 'ADMIN') {
   const e = env();
   await page.goto(BASE + '/login');
-  await page.fill('#correo', e[`ACCESO_${rol}_EMAIL`]);
-  await page.fill('#clave', e[`ACCESO_${rol}_CLAVE`]);
+  await page.fill('#correo', process.env[`ACCESO_${rol}_EMAIL`] || e[`ACCESO_${rol}_EMAIL`]);
+  await page.fill('#clave', process.env[`ACCESO_${rol}_CLAVE`] || e[`ACCESO_${rol}_CLAVE`]);
   await Promise.all([page.waitForURL('**/panel'), page.click('button:has-text("Ingresar")')]);
 }
 export async function abrir(ancho = 1440, alto = 900) {
