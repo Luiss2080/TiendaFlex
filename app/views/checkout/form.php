@@ -36,7 +36,7 @@ $cls = 'w-full rounded-xl border-2 border-slate-200 bg-white px-3.5 py-3 text-sm
   <aside class="h-fit space-y-3 rounded-3xl bg-ciruela-900 p-6 text-white lg:sticky lg:top-28">
     <h2 class="text-center font-display text-xl font-extrabold">Tu pedido</h2>
     <ul class="space-y-2 text-sm"><?php foreach ($resumen['lineas'] as $l): ?><li class="flex justify-between gap-3"><span><?= (int)$l['quantity'] ?> × <?= e($l['product']['name']) ?></span><span><?= dinero($l['total']) ?></span></li><?php endforeach; ?></ul>
-    <dl class="space-y-2 border-t border-white/15 pt-3 text-sm"><div class="flex justify-between"><dt>Subtotal</dt><dd><?= dinero($resumen['subtotal']) ?></dd></div><div class="flex justify-between"><dt>Envío (según zona)</dt><dd><?= $zona ? dinero($resumen['envio']) : 'Al elegir zona' ?></dd></div></dl>
+    <dl class="space-y-2 border-t border-white/15 pt-3 text-sm"><div class="flex justify-between"><dt>Subtotal</dt><dd><?= dinero($resumen['subtotal']) ?></dd></div><?php if ($resumen['descuento'] > 0): ?><div class="flex justify-between font-bold text-turquesa-400"><dt>Combo Resorte</dt><dd>−<?= dinero($resumen['descuento']) ?></dd></div><?php endif; ?><div class="flex justify-between"><dt>Envío (según zona)</dt><dd><?= $resumen['beneficios']['envio_gratis'] ? 'Gratis' : ($zona ? dinero($resumen['envio']) : 'Al elegir zona') ?></dd></div></dl>
     <button class="flex w-full items-center justify-center gap-2 rounded-2xl bg-naranja-500 py-4 font-extrabold text-white hover:bg-naranja-400"><?= icono('badge-check', 'size-5') ?>Confirmar pedido</button>
   </aside>
 </form>
