@@ -1,6 +1,8 @@
 <?php $roles = ['admin' => ['key-round', 'Administrador'], 'ventas' => ['receipt', 'Ventas'], 'almacen' => ['boxes', 'Almacén']]; ?>
 <main class="grid min-h-screen bg-ciruela-950 text-white lg:grid-cols-[1.1fr_1fr]">
   <section class="relative isolate hidden flex-col items-center overflow-hidden bg-gradient-to-br from-ciruela-950 via-ciruela-900 to-violeta-700 px-12 pb-16 pt-6 text-center fondo-anillos lg:flex" aria-label="Lo que encuentras en el panel">
+    <div class="patron-vivo pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
+    <div class="absolute right-2 top-16 scale-75 max-xl:hidden" aria-hidden="true"><?php $icono = "shield-check"; include __DIR__ . "/../panel/ilustracion.php"; ?></div>
     <div class="flex w-full items-center justify-between"><?php $oscuro = true; include __DIR__ . "/../partials/logo.php"; ?><a href="<?= View::url("/") ?>" class="inline-flex h-11 items-center gap-2 rounded-full border border-white/35 bg-ciruela-950/50 px-5 text-sm font-semibold backdrop-blur-sm transition hover:bg-naranja-500 hover:text-white"><?= icono("arrow-left", "size-4") ?>Ir a la tienda</a></div>
     <div class="my-auto w-full max-w-2xl py-8">
       <p class="animate-entrar text-sm font-semibold uppercase tracking-[0.2em] text-naranja-400">Tu espacio TiendaFlex</p>
