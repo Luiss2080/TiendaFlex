@@ -20,6 +20,7 @@ $ruta = substr($ruta, strlen(View::base())) ?: '/';
   <main id="contenido"><?= $content ?></main>
 
   <?php include __DIR__ . '/pie.php'; ?>
+  <?php include __DIR__ . '/../partials/cookies.php'; ?>
   <?php include __DIR__ . '/../partials/chat.php'; ?>
   <div id="toasts" class="pointer-events-none fixed bottom-24 left-1/2 z-[95] flex -translate-x-1/2 flex-col items-center gap-2" aria-live="polite"></div>
   <script>window.TF = {url: <?= json_encode(View::url('/')) ?>, csrf: <?= json_encode(View::csrf()) ?>, whatsapp: <?= json_encode(whatsapp_url('Hola TiendaFlex, quisiera ayuda con mi compra.')) ?>};</script>
