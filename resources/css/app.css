@@ -133,3 +133,24 @@
 
 /* Cajón del celular: el chevron de cada grupo gira al abrirlo. */
 .grupo-movil[open] > summary > svg:last-child { rotate: 180deg; }
+
+/* Encabezados del panel: patrón de resortes que avanza, etiqueta que se balancea y anillo que gira. */
+@utility patron-vivo {
+  background-image: radial-gradient(rgb(255 255 255 / .22) 1.5px, transparent 1.6px), repeating-linear-gradient(-45deg, rgb(255 255 255 / .06) 0 12px, transparent 12px 30px);
+  background-size: 22px 22px, auto;
+  animation: avanzar 14s linear infinite;
+}
+@keyframes avanzar { to { background-position: 220px 110px, 0 0; } }
+@utility colgante { transform-origin: 50% 0; animation: balanceo 4.5s ease-in-out infinite; }
+@keyframes balanceo { 0%, 100% { rotate: 5deg; } 50% { rotate: -5deg; } }
+@utility girar-lento { transform-origin: 150px 92px; animation: girar 30s linear infinite; }
+@keyframes girar { to { rotate: 360deg; } }
+
+/* Cajas del resumen con cinta de color y trazos que se dibujan. */
+@utility panel-caja {
+  position: relative;
+  overflow: hidden;
+  &::before { content: ""; position: absolute; inset: 0 0 auto; height: .5rem; background: linear-gradient(90deg, var(--color-violeta-600), var(--color-naranja-500), var(--color-turquesa-500)); }
+}
+@utility trazar { animation: trazar 1.2s ease-out both; }
+@keyframes trazar { from { opacity: 0; stroke-dashoffset: 120; } }
