@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'slug' => 'pedidos', 'etiqueta' => 'Pedidos', 'titulo' => ['Gestión de', 'pedidos'], 'icono' => 'receipt', 'color' => 'violeta',
+    'slug' => 'pedidos', 'etiqueta' => 'Pedidos', 'titulo' => ['Gestión de', 'pedidos'], 'icono' => 'receipt', 'color' => 'naranja',
     'texto' => 'Sigue cada compra desde que llega hasta que se entrega.',
     'tabla' => 'orders', 'alias' => 'o',
     'from' => 'orders o LEFT JOIN shipping_zones z ON z.id = o.zone_id',
