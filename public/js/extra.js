@@ -23,4 +23,6 @@
   };
   const nums = $$('[data-cuenta]');
   if ('IntersectionObserver' in window) { const o = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { contar(e.target); o.unobserve(e.target); } })); nums.forEach((n) => o.observe(n)); } else nums.forEach(contar);
+  // Respaldo: ninguna cifra se queda en cero aunque el observador no llegue a avisar.
+  setTimeout(() => nums.forEach((n) => { n.textContent = n.dataset.cuenta; }), 2500);
 })();
