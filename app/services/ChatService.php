@@ -90,6 +90,7 @@ class ChatService
             $lineas[] = $z['name'] . ': ' . dinero_txt($z['price']) . ' · ' . $v['etiqueta'];
         }
         $texto = "Entregamos en la mancha urbana, de lunes a sábado de 9:00 a 19:00. Estas ventanas son estimadas (tienda de ejemplo; no hay reparto real). Si pides ahora:\n• " . implode("\n• ", array_slice($lineas, 0, 5));
+        $texto .= "\nDesde " . dinero_txt(BeneficiosService::META_ENVIO) . ' el envío es gratis.';
         return $this->base($texto, ['enlace' => ['etiqueta' => 'Calcular mi envío', 'url' => View::url('/#flex-hora')],
             'opciones' => [['id' => 'pago', 'etiqueta' => 'Cómo pagar'], ['id' => 'ofertas', 'etiqueta' => 'Ofertas de hoy']]]);
     }
@@ -103,7 +104,7 @@ class ChatService
     private function responderOfertas($t, $ahora)
     {
         $of = $this->productos->offers(3);
-        return $this->base($of ? 'Estas son las mejores ofertas ahora mismo:' : 'Hoy no hay ofertas activas, pero mira lo nuevo.',
+        return $this->base(($of ? 'Estas son las mejores ofertas ahora mismo.' : 'Hoy no hay ofertas activas, pero mira lo nuevo.') . ' Además, con el Combo Resorte ahorras 5% comprando de 3 estantes y 10% de 4:',
             ['productos' => $this->resumenProductos($of), 'enlace' => ['etiqueta' => 'Ver todas las ofertas', 'url' => View::url('/tienda?oferta=1')]]);
     }
 
