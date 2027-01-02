@@ -8,6 +8,7 @@
     <a href="<?= View::url('tienda') ?>" class="mt-6 inline-flex items-center gap-2 rounded-2xl bg-violeta-600 px-7 py-3.5 font-extrabold text-white hover:bg-naranja-500"><?= icono('store', 'size-5') ?>Ir a la tienda</a>
   </div>
 <?php else: ?>
+  <?php $b = $resumen['beneficios']; include __DIR__ . '/../partials/beneficios.php'; ?>
   <div class="grid gap-8 lg:grid-cols-[1fr_24rem]">
     <ul class="space-y-3">
       <?php foreach ($resumen['lineas'] as $l): $p = $l['product']; ?>
@@ -41,7 +42,8 @@
       </div>
       <dl class="space-y-2 border-t border-white/15 pt-4 text-sm">
         <div class="flex justify-between"><dt>Subtotal</dt><dd><?= dinero($resumen['subtotal']) ?></dd></div>
-        <div class="flex justify-between"><dt>Envío</dt><dd><?= $zona ? dinero($resumen['envio']) : 'Elige tu zona' ?></dd></div>
+        <?php if ($resumen['descuento'] > 0): ?><div class="flex justify-between font-bold text-turquesa-400"><dt>Combo Resorte</dt><dd>−<?= dinero($resumen['descuento']) ?></dd></div><?php endif; ?>
+        <div class="flex justify-between"><dt>Envío</dt><dd><?= $resumen['beneficios']['envio_gratis'] ? 'Gratis' : ($zona ? dinero($resumen['envio']) : 'Elige tu zona') ?></dd></div>
         <div class="flex justify-between border-t border-white/15 pt-3 font-display text-xl font-extrabold"><dt>Total</dt><dd class="text-naranja-400"><?= dinero($resumen['total']) ?></dd></div>
       </dl>
       <a href="<?= View::url('checkout') ?>" class="flex items-center justify-center gap-2 rounded-2xl bg-naranja-500 py-4 text-base font-extrabold text-white transition hover:bg-naranja-400"><?= icono('credit-card', 'size-5') ?>Finalizar compra</a>
