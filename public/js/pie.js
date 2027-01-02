@@ -34,6 +34,18 @@
     try { await navigator.clipboard.writeText(b.dataset.copiar); window.TFtoast('Correo copiado'); } catch (_) { window.TFtoast('No se pudo copiar', false); }
   }));
 
+  // Aviso de cookies: se muestra hasta que la persona lo acepta.
+  const galletas = $('[data-cookies]');
+  if (galletas) {
+    let vistas = false;
+    try { vistas = localStorage.getItem('tf-cookies') === '1'; } catch (_) { /* sin almacenamiento */ }
+    galletas.classList.toggle('oculto', vistas);
+    $('[data-cookies-aceptar]', galletas).addEventListener('click', () => {
+      try { localStorage.setItem('tf-cookies', '1'); } catch (_) { /* sin almacenamiento */ }
+      galletas.classList.add('oculto');
+    });
+  }
+
   const subir = $('[data-subir]');
   if (subir) subir.addEventListener('click', () => window.scrollTo({ top: 0, behavior: quieto ? 'auto' : 'smooth' }));
 
