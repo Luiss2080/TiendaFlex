@@ -77,8 +77,9 @@ class CartService
             $subtotal += $total;
             $unidades += $q;
         }
+        $b = BeneficiosService::calcular($lineas, $envio);
         return ['lineas' => $lineas, 'subtotal' => $subtotal, 'unidades' => $unidades,
-            'envio' => (float)$envio, 'total' => $subtotal + (float)$envio];
+            'descuento' => $b['descuento'], 'envio' => $b['envio'], 'total' => $b['total'], 'beneficios' => $b];
     }
 
     private function limitar($cantidad, $producto)
