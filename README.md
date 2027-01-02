@@ -4,9 +4,23 @@ Tienda en línea **de ejemplo** de Santa Cruz de la Sierra (Bolivia): web públi
 
 **Idea propia: Flex Hora.** Eliges tu zona (anillo) y tu presupuesto y la tienda promete una ventana de entrega calculada con la hora actual, el anillo y el horario de atención (lunes a sábado, 9:00 a 19:00), con el costo de envío y los productos que caben en tu presupuesto.
 
+**Beneficios del carrito:** «Combo Resorte» (5 % comprando de 3 categorías, 10 % de 4) y envío gratis desde Bs 500 ya con el descuento; ambos se calculan en el servidor y se ven en un medidor.
+
 **Identidad:** etiqueta colgante con cordel y resorte «flex»; colores violeta, naranja y turquesa; tipografías Sora y DM Sans; mascota **Flexi** con chat (respuestas con datos reales de la base) y botón de WhatsApp.
 
 > Todos los datos (personas, CI, teléfonos +591 7000…, pedidos, pagos) son ficticios y están marcados «de ejemplo». Ningún pago cobra dinero real.
+
+## Capturas
+
+| Portada | Carrito con beneficios |
+| --- | --- |
+| ![Portada](docs/capturas/inicio.jpg) | ![Carrito](docs/capturas/carrito.jpg) |
+
+| Resumen del panel | Módulo de pedidos |
+| --- | --- |
+| ![Resumen](docs/capturas/panel-resumen.jpg) | ![Pedidos](docs/capturas/panel-pedidos.jpg) |
+
+![Acceso del personal](docs/capturas/login.jpg)
 
 ## Puesta en marcha
 
@@ -29,7 +43,7 @@ Roles: **admin** (todo), **ventas** (pedidos, pagos, clientes, reseñas, mensaje
 ```bash
 php tests/run.php          # usa tiendaflex_test (se crea y siembra sola)
 npm run css                # compilación
-npm run e2e                # recorrido con Playwright (servidor en marcha)
+TF_URL=http://127.0.0.1:8431 npm run e2e   # recorrido con Playwright (servidor en marcha)
 ```
 
 ## Créditos
