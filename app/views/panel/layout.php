@@ -26,5 +26,6 @@ include __DIR__ . '/../layouts/head.php';
   window.ICONOS = <?= json_encode(array_combine($n = array_keys(require dirname(__DIR__, 3) . '/resources/iconos.php'), array_map(fn($i) => icono($i, 'size-5'), $n))) ?>;</script>
   <script src="<?= View::asset('js/sitio.js') ?>?v=<?= @filemtime(dirname(__DIR__, 3) . '/public/js/sitio.js') ?>" defer></script>
   <script src="<?= View::asset('js/panel.js') ?>?v=<?= @filemtime(dirname(__DIR__, 3) . '/public/js/panel.js') ?>" defer></script>
+  <script src="<?= View::asset('js/panel-vivo.js') ?>" defer></script>
 </body>
 </html>
