@@ -26,6 +26,24 @@ for (const [ancho, alto] of [[1440, 900], [390, 800]]) {
   await page.goto(BASE + '/carrito', { waitUntil: 'networkidle' });
   ok((await page.locator('text=/Bs/').count()) > 0, `${ancho}px: carrito con montos`);
 
+  // Combo Resorte: tres estantes distintos descuentan; compra completa con pago simulado
+  for (const cat of ['calzado', 'accesorios', 'tecnologia']) {
+    await page.goto(`${BASE}/tienda/categoria/${cat}`, { waitUntil: 'networkidle' });
+    await page.locator('[data-agregar]:not([disabled])').first().click();
+    await page.waitForTimeout(500);
+  }
+  await page.goto(BASE + '/checkout', { waitUntil: 'networkidle' });
+  ok((await page.locator('text=Combo Resorte').count()) > 0, `${ancho}px: descuento de combo al finalizar`);
+  await page.keyboard.press('Control+k');
+  ok(await page.locator('[data-buscar-entrada]').isVisible(), `${ancho}px: Ctrl K abre el buscador`);
+  await page.keyboard.press('Escape');
+  await page.fill('[name=name]', 'Prueba de ejemplo');
+  await page.fill('[name=phone]', '+591 70000000');
+  await page.selectOption('[name=zone_id]', { index: 1 });
+  await page.fill('[name=address]', 'Calle de ejemplo 123');
+  await Promise.all([page.waitForURL('**/pedido/**'), page.click('button:has-text("Confirmar pedido")')]);
+  ok((await page.locator('text=Combo Resorte').count()) > 0, `${ancho}px: el pedido guarda el descuento`);
+
   ok(errores.length === 0, `${ancho}px: sin errores de consola (${errores.slice(0, 2).join(' | ')})`);
 
   if (!mov) {
