@@ -15,16 +15,16 @@ class Order extends Model
         }
         $this->db->beginTransaction();
         try {
-            $subtotal = 0;
             foreach ($lineas as $l) {
                 $stmt = $this->db->query("UPDATE products SET stock = stock - :q WHERE id = :id AND stock >= :q2",
                     ["q" => $l["quantity"], "q2" => $l["quantity"], "id" => $l["product"]["id"]]);
                 if ($stmt->rowCount() !== 1) {
                     throw new RuntimeException("No hay stock suficiente de " . $l["product"]["name"] . ".");
                 }
-                $subtotal += $l['product']['final_price'] * $l['quantity'];
             }
-            $envio = (float)$zona['price'];
+            $b = BeneficiosService::calcular($lineas, $zona['price']);
+            $subtotal = $b['subtotal'];
+            $envio = $b['envio'];
             $pagado = $metodo !== 'contra_entrega';
             $id = $this->db->insert('orders', [
                 'order_number' => 'TF-TMP-' . bin2hex(random_bytes(4)),
@@ -39,8 +39,8 @@ class Order extends Model
                 'payment_method' => $metodo,
                 'subtotal' => $subtotal,
                 'shipping_amount' => $envio,
-                'discount_amount' => 0,
-                'total_amount' => $subtotal + $envio,
+                'discount_amount' => $b['descuento'],
+                'total_amount' => $b['total'],
                 'notes' => $cliente['notes'] ?: null,
             ]);
             $numero = numero_pedido($id);
@@ -54,7 +54,7 @@ class Order extends Model
             }
             $this->db->insert('payments', [
                 'order_id' => $id, 'method' => $metodo, 'reference' => 'SIM-' . strtoupper(bin2hex(random_bytes(5))),
-                'amount' => $subtotal + $envio, 'status' => $pagado ? 'completado' : 'pendiente',
+                'amount' => $b['total'], 'status' => $pagado ? 'completado' : 'pendiente',
             ]);
             $this->db->commit();
             return $numero;
