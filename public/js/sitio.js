@@ -50,6 +50,11 @@
     const cerrar = () => panel.classList.add('oculto');
     $('[data-buscar-abrir]', bus).addEventListener('click', () => { panel.classList.toggle('oculto'); if (!panel.classList.contains('oculto')) entrada.focus(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrar(); });
+    // Ctrl K (o Cmd K) abre el buscador desde cualquier parte de la tienda.
+    document.addEventListener('keydown', (e) => {
+      if (!(e.ctrlKey || e.metaKey) || e.key.toLowerCase() !== 'k' || $('#paleta')) return;
+      e.preventDefault(); panel.classList.remove('oculto'); entrada.focus();
+    });
     document.addEventListener('click', (e) => { if (!bus.contains(e.target)) cerrar(); });
     entrada.addEventListener('input', () => {
       clearTimeout(t);
