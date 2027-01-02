@@ -11,7 +11,7 @@ const panel = ['', 'pedidos', 'pagos', 'clientes', 'productos', 'categorias', 'm
 
 async function foto(page, nombre) {
   await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 500) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } scrollTo(0, 0); });
-  await page.waitForTimeout(700);
+  await page.waitForTimeout(2800); // respaldo de las animaciones de entrada (2,5 s)
   const alto = await page.evaluate(() => document.body.scrollHeight);
   const ancho = page.viewportSize().width;
   await page.screenshot({ path: `${salida}/${nombre}-${ancho}.jpg`, quality: 60, type: 'jpeg', fullPage: true, clip: { x: 0, y: 0, width: ancho, height: Math.min(alto, ancho < 600 ? 5000 : 4600) } });
@@ -20,6 +20,9 @@ async function foto(page, nombre) {
 
 for (const [ancho, alto] of [[1440, 900], [390, 844]]) {
   const { b, page, errores } = await abrir(ancho, alto);
+  // Capturas estables: sin movimiento y con el aviso de cookies ya aceptado.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.addInitScript(() => localStorage.setItem('tf-cookies', '1'));
   await page.goto(BASE + '/tienda');
   await page.locator('[data-agregar]:not([disabled])').first().click().catch(() => {});
   await page.waitForTimeout(500);
