@@ -31,7 +31,7 @@ $at = atencion_estado();
     <div class="ml-auto flex items-center gap-2">
       <a href="<?= View::url('/#flex-hora') ?>" class="hidden h-11 items-center gap-2 whitespace-nowrap rounded-2xl bg-naranja-500 px-4 text-sm font-extrabold text-white shadow-lg shadow-naranja-500/30 transition hover:-translate-y-0.5 hover:bg-naranja-600 xl:inline-flex"><?= icono('clock', 'size-4') ?>Calcular envío</a>
       <div class="relative" data-buscador>
-        <button type="button" data-buscar-abrir class="inline-flex size-11 items-center justify-center rounded-2xl bg-white text-ciruela-900 shadow hover:bg-violeta-100" aria-label="Buscar productos"><?= icono('search', 'size-5') ?></button>
+        <button type="button" data-buscar-abrir class="inline-flex size-11 items-center justify-center rounded-2xl bg-white text-ciruela-900 shadow hover:bg-violeta-100" aria-label="Buscar productos" title="Buscar (Ctrl K)" aria-keyshortcuts="Control+K"><?= icono('search', 'size-5') ?></button>
         <div data-buscar-panel class="oculto absolute right-0 top-14 z-50 w-[min(92vw,26rem)] rounded-3xl border-2 border-ciruela-900/10 bg-white p-3 shadow-2xl">
           <form action="<?= View::url('tienda') ?>" method="get" role="search" class="flex items-center gap-2 rounded-2xl bg-violeta-50 px-3"><?= icono('search', 'size-5 text-violeta-600') ?>
             <input type="search" name="q" data-buscar-entrada autocomplete="off" placeholder="Buscar poleras, termos, audífonos…" class="w-full bg-transparent py-3 text-sm font-semibold outline-none placeholder:text-slate-500" aria-label="Buscar en la tienda"></form>
