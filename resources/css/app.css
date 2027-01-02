@@ -129,6 +129,9 @@
 }
 @media (max-width: 639px) {
   .tabla-tarjetas td:first-child, .tabla-tarjetas td:last-child { grid-column: 1 / -1; }
+  .panel-caja .tabla-tarjetas td:first-child, .panel-caja .tabla-tarjetas td:last-child { grid-column: auto; }
+  .panel-caja .tabla-tarjetas tr { margin: .75rem 0; }
+  .tabla-tarjetas td { min-width: 0; overflow-wrap: anywhere; }
 }
 
 /* Cajón del celular: el chevron de cada grupo gira al abrirlo. */
