@@ -6,8 +6,11 @@ $boton = 'inline-flex h-11 items-center gap-2 rounded-2xl px-4 text-sm font-extr
 $grupoNombre = 'Panel';
 foreach (($menu ?? []) as $g) { if (in_array($m->slug, array_column($g['items'], 'slug'), true)) { $grupoNombre = $g['nombre']; } }
 $ante = $grupoNombre . ' · ' . $m->etiqueta;
-$acciones = '<a href="' . $base . $qs() . '" class="' . $boton . ' border-2 border-ciruela-900/15 bg-white hover:bg-violeta-50">' . icono('refresh-cw', 'size-4') . 'Actualizar</a>'
-  . ($m->puede['crear'] ? '<button type="button" data-nuevo class="' . $boton . ' bg-violeta-600 text-white shadow-md shadow-violeta-600/30 hover:bg-naranja-500">' . icono('plus', 'size-4') . '' . ($m->singular[1] === 'f' ? 'Nueva ' : 'Nuevo ') . $m->singular[0] . '</button>' : '');
+$acciones = '<a href="' . $base . $qs() . '" class="' . $boton . ' bg-white/15 text-white ring-1 ring-white/30 hover:bg-white/30">' . icono('refresh-cw', 'size-4') . 'Actualizar</a>'
+  . ($m->puede['crear'] ? '<button type="button" data-nuevo class="' . $boton . ' bg-white text-ciruela-900 shadow-lg hover:-translate-y-0.5 hover:bg-naranja-100">' . icono('plus', 'size-4') . '' . ($m->singular[1] === 'f' ? 'Nueva ' : 'Nuevo ') . $m->singular[0] . '</button>' : '');
+$color = $m->color;
+$vivas = [['En total', (int)($conteos[''] ?? $res['total'])], ['En esta vista', (int)$res['total']]];
+foreach (array_slice($m->tabs['opciones'] ?? [], 0, 1) as $t) { $vivas[] = [$t[1], (int)($conteos[(string)$t[0]] ?? 0)]; }
 include __DIR__ . '/hero.php';
 ?>
 <div class="mt-6"><?php include __DIR__ . '/cifras.php'; ?></div>
@@ -47,15 +50,15 @@ include __DIR__ . '/hero.php';
     <div class="flex gap-2 [&_a]:px-3 [&_button]:px-3"><button type="button" title="Imprimir" aria-label="Imprimir" onclick="window.print()" class="<?= $boton ?> border-2 border-ciruela-900/15 bg-white hover:bg-violeta-50"><?= icono('printer', 'size-4') ?><span class="hidden 2xl:inline">Imprimir</span></button><a href="<?= $base ?>/csv<?= $qs() ?>" class="<?= $boton ?> bg-ciruela-900 text-white hover:bg-violeta-600"><?= icono('download', 'size-4') ?>CSV</a></div>
   </div>
   <?php if (!$res['filas']): ?>
-    <div class="p-12 text-center"><svg class="mx-auto size-28" aria-hidden="true"><use href="#flexi"/></svg>
+    <div class="fondo-puntos p-10 text-center sm:p-14"><div class="relative mx-auto flex size-44 items-center justify-center" aria-hidden="true"><span class="absolute inset-0 rounded-full border-4 border-dashed border-violeta-500/40 motion-safe:animate-[spin_28s_linear_infinite]"></span><span class="absolute inset-5 rounded-full bg-violeta-100"></span><svg class="relative size-28 animate-flotar"><use href="#flexi"/></svg><span class="absolute -right-1 top-2 flex size-12 rotate-12 items-center justify-center rounded-2xl bg-naranja-500 text-white shadow-lg animate-resorte"><?= icono($m->icono, 'size-6') ?></span></div>
       <h3 class="mt-2 font-display text-lg font-extrabold text-ciruela-900">No hay resultados para mostrar</h3><p class="mt-1 text-slate-600">Cambia los filtros o la búsqueda<?= $m->puede['crear'] ? ' o crea un registro nuevo' : '' ?>.</p>
       <div class="mt-4 flex justify-center gap-2"><a href="<?= $base ?>" class="<?= $boton ?> border-2 border-ciruela-900/15 hover:bg-violeta-50">Quitar filtros</a><?php if ($m->puede['crear']): ?><button type="button" data-nuevo class="<?= $boton ?> bg-violeta-600 text-white hover:bg-naranja-500"><?= icono('plus', 'size-4') ?>Nuevo</button><?php endif; ?></div></div>
   <?php else: ?>
     <div class="overflow-x-auto">
       <table class="tabla-tarjetas w-full sm:min-w-[760px] text-center text-sm">
-        <thead class="bg-violeta-50 text-xs uppercase tracking-wider text-ciruela-900"><tr>
-          <?php foreach ($m->columnas as $c): ?><th scope="col" class="px-2 py-3.5"><span class="inline-flex items-center justify-center gap-1.5 whitespace-nowrap"><?= icono($c['icono'], 'size-4 text-violeta-600') . e($c['label']) ?></span></th><?php endforeach; ?>
-          <th scope="col" class="px-2 py-3.5 print:hidden"><span class="inline-flex items-center gap-1.5"><?= icono('more-horizontal', 'size-4 text-violeta-600') ?>Acciones</span></th></tr></thead>
+        <thead class="cabecera-tabla bg-gradient-to-r from-ciruela-900 via-violeta-700 to-turquesa-700 text-xs uppercase tracking-wider text-white"><tr>
+          <?php foreach ($m->columnas as $c): ?><th scope="col" class="px-2 py-3.5"><span class="inline-flex items-center justify-center gap-1.5 whitespace-nowrap"><?= icono($c['icono'], 'size-4 text-naranja-400') . e($c['label']) ?></span></th><?php endforeach; ?>
+          <th scope="col" class="px-2 py-3.5 print:hidden"><span class="inline-flex items-center gap-1.5"><?= icono('more-horizontal', 'size-4 text-naranja-400') ?>Acciones</span></th></tr></thead>
         <tbody class="divide-y divide-slate-100">
           <?php foreach ($res['filas'] as $f): ?>
             <tr class="transition hover:bg-violeta-50/50" data-fila="<?= (int)$f['id'] ?>">
