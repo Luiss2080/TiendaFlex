@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'slug' => 'zonas', 'etiqueta' => 'Zonas de envío', 'titulo' => ['Zonas de', 'envío'], 'icono' => 'map-pin', 'color' => 'violeta',
+    'slug' => 'zonas', 'etiqueta' => 'Zonas de envío', 'titulo' => ['Zonas de', 'envío'], 'icono' => 'map-pin', 'color' => 'turquesa',
     'texto' => 'Anillos y barrios de Santa Cruz con su costo y tiempo de entrega.',
     'tabla' => 'shipping_zones', 'alias' => 'z',
     'from' => 'shipping_zones z', 'select' => 'z.*, (SELECT COUNT(*) FROM orders o WHERE o.zone_id = z.id) AS pedidos', 'orden' => 'z.ring, z.name',
